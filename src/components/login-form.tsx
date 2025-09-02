@@ -1,49 +1,33 @@
-import { signUp } from "@server/users";
+"use client";
+
 import Image from "next/image";
-import { useId } from "react";
-import z from "zod";
+import { useActionState, useId } from "react";
+import { signIn } from "@/actions/SignIn";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { cn } from "@/lib/utils";
+import { useRouter } from "next/navigation";
+import iaImage from "@images/ia.png";
 
-export const signUpValidation = z
-	.object({
-		email: z.email().describe("email from username"),
-		username: z.string().min(2).max(100).describe("username unique"),
-		passwordConfirm: z.string().min(10).max(20).describe("confirm password"),
-		password: z
-			.string()
-			.min(10)
-			.max(20)
-			.regex(
-				/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{10,20}$/,
-				"Password must contain at least one uppercase letter, one lowercase letter, one number, and one special character.",
-			),
-	})
-	.superRefine((data, ctx) => {
-		if (data.password !== data.passwordConfirm) {
-			ctx.addIssue({
-				code: z.ZodIssueCode.custom,
-				message: "Passwords don't match",
-			});
-		}
-	});
 export function LoginForm({
 	className,
 	...props
 }: React.ComponentProps<"div">) {
-	const emailId = useId();
-	const a = signUp;
-	console.log(a);
+	
+	const router = useRouter();
+	const emailOrUsernameId = useId();
 	const passwordId = useId();
-
+	const [state, signInAction, isPending] = useActionState(signIn, null);
+	if(state?.success) {
+		router.push("/dashboard")
+	}
 	return (
 		<div className={cn("flex flex-col gap-6", className)} {...props}>
 			<Card className="overflow-hidden p-0">
 				<CardContent className="grid p-0 md:grid-cols-2">
-					<form className="p-6 md:p-8">
+					<form className="p-6 md:p-8" action={signInAction}>
 						<div className="flex flex-col gap-6">
 							<div className="flex flex-col items-center text-center">
 								<h1 className="text-2xl font-bold">Welcome back</h1>
@@ -52,11 +36,11 @@ export function LoginForm({
 								</p>
 							</div>
 							<div className="grid gap-3">
-								<Label htmlFor={emailId}>Email</Label>
+								<Label htmlFor={emailOrUsernameId}>Email or Username</Label>
 								<Input
-									id={emailId}
-									type="email"
-									placeholder="m@example.com"
+									id={emailOrUsernameId}
+									type="text"
+									placeholder="m@example.com or username"
 									required
 								/>
 							</div>
@@ -72,7 +56,7 @@ export function LoginForm({
 								</div>
 								<Input id={passwordId} type="password" required />
 							</div>
-							<Button type="submit" className="w-full">
+							<Button type="submit" className="w-full" disabled={isPending}>
 								Login
 							</Button>
 							<div className="after:border-border relative text-center text-sm after:absolute after:inset-0 after:top-1/2 after:z-0 after:flex after:items-center after:border-t">
@@ -122,10 +106,9 @@ export function LoginForm({
 					</form>
 					<div className="bg-muted relative hidden md:block">
 						<Image
-							width={400}
-							height={600}
-							src="/placeholder.svg"
-							alt="Image"
+							src={iaImage}
+							alt="Decorative background"
+							fill={true}
 							className="absolute inset-0 h-full w-full object-cover dark:brightness-[0.2] dark:grayscale"
 						/>
 					</div>

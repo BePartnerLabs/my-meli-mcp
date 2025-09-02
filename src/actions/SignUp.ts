@@ -1,5 +1,6 @@
 import { z } from "zod";
 import getRepo from "@/repositories/Repositories";
+import { toast } from "sonner";
 
 export const signUpFormSchema = z
 	.object({
@@ -62,9 +63,10 @@ export async function signUp(
 
 		// Here you would typically save the address to your database
 		console.log("User Created:", validatedData.data);
-
+		toast.success("User created successfully! You will be redirected to Dashboard.");
 		return {
 			success: true,
+			rawData,
 			message: "User created successfully!",
 		};
 	} catch (error) {

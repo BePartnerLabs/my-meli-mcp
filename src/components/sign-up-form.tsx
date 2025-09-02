@@ -2,14 +2,14 @@
 
 import iaImage from "@images/ia.png";
 import Image from "next/image";
-import { useActionState, useId } from "react";
-import z from "zod";
-import { signUp, type signUpFormSchema } from "@/actions/SignUp";
+import { use, useActionState, useId } from "react";
+import { signUp } from "@/actions/SignUp";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { cn } from "@/lib/utils";
+import { useRouter } from "next/navigation";
 
 
 
@@ -17,12 +17,16 @@ export function SignUpForm({
 	className,
 	...props
 }: React.ComponentProps<"div">) {
+	const router = useRouter();
 	const emailId = useId();
 	const passwordId = useId();
 	const userNameId = useId();
 	const confirmPasswordId = useId();
 	const [state, signUpAction, isPending] = useActionState(signUp, null);
 	console.log(state)
+	if(state?.success) {
+		router.push("/dashboard")
+	}
 	return (
 		<div className={cn("flex flex-col gap-6", className)} {...props}>
 			<Card className="overflow-hidden p-0">
@@ -40,10 +44,26 @@ export function SignUpForm({
 								<Input
 									disabled={isPending}
 									id={userNameId}
+									defaultValue={state?.rawData?.username || ""}
+									name="username"
+									type="text"
+									placeholder="Username"
+									className={state?.errors?.username ? "border-red-500" : ""}
+									required
+								/>
+								<p className="text-xs text-muted-foreground">
+									{state?.errors?.username?.errors[0]}
+								</p>
+							</div>
+							<div className="grid gap-3">
+								<Label htmlFor={userNameId}>Name</Label>
+								<Input
+									disabled={isPending}
+									id={userNameId}
 									defaultValue={state?.rawData?.name || ""}
 									name="name"
 									type="text"
-									placeholder="Username"
+									placeholder="Name"
 									className={state?.errors?.name ? "border-red-500" : ""}
 									required
 								/>
@@ -114,6 +134,7 @@ export function SignUpForm({
 									id={confirmPasswordId} 
 									type="password"
 									name="passwordConfirm"
+									defaultValue={state?.rawData?.passwordConfirm || ""}
 									showPasswordToggle={true}
 									disabled={isPending} 
 									className={

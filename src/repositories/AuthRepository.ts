@@ -3,7 +3,6 @@ import { signUpFormSchema } from "@/actions/SignUp";
 import { authClient } from "@clients/auth-client";
 import z from "zod";
 
-type signUpParams = z.infer<typeof signUpFormSchema>;
 type signInParams = z.infer<typeof signInFormSchema>;
 export class AuthRepository {
 	async linkPasskey(name:string) {
@@ -24,6 +23,9 @@ export class AuthRepository {
 			id,
 			name
 		})
+	}
+	async signUp(params: z.infer<typeof signUpFormSchema>) {
+		return await authClient.signUp.email(params);
 	}
 	async signIn(params: signInParams) {
 		const email = z.email().safeParse(params.emailOrUsername).success ? params.emailOrUsername : null;

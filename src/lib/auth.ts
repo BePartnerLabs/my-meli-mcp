@@ -40,10 +40,11 @@ export const auth = betterAuth({
 		sendOnSignUp: true,
         sendVerificationEmail: async ({ user, url, token }, request) => {
 			const repo = getRepo("email") as EmailRepository;
+			console.log({request})
             await repo.sendEmail({
                 to: user.email,
                 subject: 'Verify your email address',
-                text: `Click the link to verify your email: ${url}`
+                text: `Click the link to verify your email: ${url} and ${token}`
             })
         }
     },

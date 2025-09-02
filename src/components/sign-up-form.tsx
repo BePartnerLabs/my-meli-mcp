@@ -2,7 +2,7 @@
 
 import iaImage from "@images/ia.png";
 import Image from "next/image";
-import { use, useActionState, useId } from "react";
+import { useActionState, useId } from "react";
 import { signUp } from "@/actions/SignUp";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";

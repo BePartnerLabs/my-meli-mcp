@@ -16,7 +16,7 @@ export class AuthRepository {
 			id
 		})
 	}
-	async getPasskey(id:string) {
+	async listPasskeys() {
 		return await authClient.passkey.listUserPasskeys()
 	}
 	async updatePasskey(id:string, name:string) {
@@ -24,9 +24,6 @@ export class AuthRepository {
 			id,
 			name
 		})
-	}
-	async signUp(params: signUpParams) {
-		return await authClient.passkey.addPasskey()
 	}
 	async signIn(params: signInParams) {
 		const email = z.email().safeParse(params.emailOrUsername).success ? params.emailOrUsername : null;

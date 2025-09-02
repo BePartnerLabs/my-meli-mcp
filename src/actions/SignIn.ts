@@ -1,6 +1,7 @@
 import { z } from "zod";
 import getRepo from "@/repositories/Repositories";
 import { toast } from "sonner";
+import { AuthRepository } from "@/repositories/AuthRepository";
 
 export const signInFormSchema = z
 	.object({
@@ -25,12 +26,12 @@ export async function signIn(
 	prevState: ActionResponse | null,
 	formData: FormData,
 ) {
-	try {
-		const rawData: z.infer<typeof signInFormSchema> = {
-			emailOrUsername: formData.get("emailOrUsername") as string,
-			password: formData.get("password") as string,
-		};
+	const rawData: z.infer<typeof signInFormSchema> = {
+		emailOrUsername: formData.get("emailOrUsername") as string,
+		password: formData.get("password") as string,
+	};
 		// Validate the form data
+	try {
 		const validatedData = signInFormSchema.safeParse(rawData);
 		if (!validatedData.success) {
 			const validatedDataErrors = z.treeifyError(validatedData.error);
@@ -41,11 +42,12 @@ export async function signIn(
 				rawData
 			};
 		}
-		const AuthRepository = getRepo("auth");
-		await AuthRepository.signIn(validatedData.data);
-
-		// Here you would typically save the address to your database
-		console.log("User Signed In:", validatedData.data);
+		const AuthRepository = getRepo("auth") as AuthRepository;
+		const response = await AuthRepository.signIn(validatedData.data);
+		if(response.error) {
+			toast.error(response.error.message || "An unexpected error occurred");
+			throw new TypeError(response.error.message);
+		}
 		toast.success("User signed in successfully! You will be redirected to Dashboard.");
 		return {
 			success: true,
@@ -56,6 +58,7 @@ export async function signIn(
 		console.error(error);
 		return {
 			success: false,
+			rawData,
 			message: "An unexpected error occurred",
 		};
 	}

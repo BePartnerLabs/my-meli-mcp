@@ -9,22 +9,19 @@ export class AuthRepository {
 	async signUp(params: signUpParams) {
 		return await authClient.signUp.email({
 			...params,
-			callbackURL: "/dashboard",
 		});
 	}
 	async signIn(params: signInParams) {
 		const email = z.email().safeParse(params.emailOrUsername).success ? params.emailOrUsername : null;
 		if(email){
-			return await authClient.signIn.email({
+			return authClient.signIn.email({
 				...params,
 				email,
-				callbackURL: "/dashboard",
 			});
 		}
-		return await authClient.signIn.username({
+		return authClient.signIn.username({
 			...params,
 			username: params.emailOrUsername,
-			callbackURL: "/dashboard",
 		});
 	}
 	async signOut() {

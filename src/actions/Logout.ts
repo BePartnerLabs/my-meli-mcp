@@ -1,3 +1,4 @@
+import { AuthRepository } from "@/repositories/AuthRepository";
 import getRepo from "@/repositories/Repositories";
 import { toast } from "sonner";
 
@@ -10,7 +11,7 @@ export interface ActionResponse {
 export async function Logout(): Promise<ActionResponse> {
 	try {
 		// Validate the form data
-		const AuthRepository = getRepo("auth");
+		const AuthRepository = getRepo("auth") as AuthRepository;
 		await AuthRepository.signOut();
 
 		// Here you would typically save the address to your database
@@ -21,10 +22,11 @@ export async function Logout(): Promise<ActionResponse> {
 			message: "User Logged Out successfully!",
 		};
 	} catch (error) {
-		console.error(error);
+		const e = error as Error;
+		toast.error(e.message || "An unexpected error occurred");
 		return {
 			success: false,
-			message: "An unexpected error occurred",
+			message: e.message || "An unexpected error occurred",
 		};
 	}
 }

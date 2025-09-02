@@ -2,11 +2,11 @@
 
 import { useActionState } from "react";
 import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
+import { cn } from "@components/lib/utils";
 import { useRouter } from "next/navigation";
 import { Logout } from "@/actions/Logout";
 
-export function LogoutForm({
+export function LogoutButton({
 	className,
 	...props
 }: React.ComponentProps<"div">) {

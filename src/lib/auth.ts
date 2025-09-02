@@ -5,9 +5,46 @@ import { username } from "better-auth/plugins";
 import { passkey } from "better-auth/plugins/passkey";
 import { db } from "@/db/drizzle"; // your drizzle instance
 import * as schema from "@/db/schema"; // your drizzle schema
+import getRepo from "@/repositories/Repositories";
+import { EmailRepository } from "@/repositories/EmailRepository";
+import { genericOAuth } from "better-auth/plugins"
 
 export const auth = betterAuth({
-	plugins: [username(), nextCookies(), passkey()],
+	appName: "MyMeliMCP",
+	baseUrl: process.env.BETTER_AUTH_URL!,
+	secret: process.env.BETTER_AUTH_SECRET!,
+	plugins: [username(), nextCookies(), passkey(), genericOAuth({
+		config:[{
+			providerId:"mercadolibre",
+			clientId:process.env.MERCADO_LIBRE_CLIENT_ID!,
+			clientSecret:process.env.MERCADO_LIBRE_CLIENT_SECRET!,
+			authorizationUrl:'https://auth.mercadolibre.com.ar/authorization',
+			pkce:true,
+			
+			
+		}]
+	})],
+	session: {
+        expiresIn: 60 * 60 * 24 * 7, // 7 days
+        updateAge: 60 * 60 * 24, // 1 day (every 1 day the session expiration is updated)
+		freshAge: 60 * 5, // 5 minutes (the time after which a session is no longer considered fresh)
+    },
+	
+	emailVerification: {
+		sendOnSignUp: true,
+        sendVerificationEmail: async ({ user, url, token }, request) => {
+			const repo = getRepo("email") as EmailRepository;
+            await repo.sendEmail({
+                to: user.email,
+                subject: 'Verify your email address',
+                text: `Click the link to verify your email: ${url}`
+            })
+        }
+    },
+	rateLimit: {
+        window: 10, // time window in seconds
+        max: 100, // max requests in the window
+    },
 	emailAndPassword: {
 		enabled: true,
 	},
@@ -21,6 +58,7 @@ export const auth = betterAuth({
 		provider: "pg", // or "mysql", "sqlite"
 		schema,
 	}),
-	secret: process.env.BETTER_AUTH_SECRET!,
-	baseUrl: process.env.BETTER_AUTH_URL!,
+	advanced:{
+		useSecureCookies: process.env.NODE_ENV === "production",
+	}
 });

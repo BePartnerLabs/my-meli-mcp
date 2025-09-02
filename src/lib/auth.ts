@@ -19,6 +19,7 @@ export const auth = betterAuth({
 			clientId:process.env.MERCADO_LIBRE_CLIENT_ID!,
 			clientSecret:process.env.MERCADO_LIBRE_CLIENT_SECRET!,
 			authorizationUrl:'https://auth.mercadolibre.com.ar/authorization',
+			scopes:['read','write','offline_access'],
 			pkce:true,
 			
 			

@@ -12,8 +12,8 @@ export const signInFormSchema = z
 	})
 	
 export interface ActionResponse {
-	success: boolean;
-	message: string;
+	success?: boolean;
+	message?: string;
 	errors?: {
 		[K in keyof z.infer<typeof signInFormSchema>]?: {
 			errors?: string[];

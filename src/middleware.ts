@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { getSessionCookie } from "better-auth/cookies";
 
 export async function middleware(request: NextRequest) {
+	console.log("Middleware running for:", request.url);
 	const sessionCookie = getSessionCookie(request);
 
 	// THIS IS NOT SECURE!

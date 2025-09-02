@@ -10,6 +10,7 @@ import { Label } from "@/components/ui/label";
 import { cn } from "@components/lib/utils";
 import { useRouter } from "next/navigation";
 import iaImage from "@images/ia.png";
+import Link from "next/link";
 
 export function LoginForm({
 	className,
@@ -50,12 +51,12 @@ export function LoginForm({
 							<div className="grid gap-3">
 								<div className="flex items-center">
 									<Label htmlFor="password">Password</Label>
-									<a
+									<Link
 										href="/"
 										className="ml-auto text-sm underline-offset-2 hover:underline"
 									>
 										Forgot your password?
-									</a>
+									</Link>
 								</div>
 								<Input 
 								id={passwordId} 
@@ -106,9 +107,9 @@ export function LoginForm({
 							</div>
 							<div className="text-center text-sm">
 								Don&apos;t have an account?{" "}
-								<a href="/sign-up" className="underline underline-offset-4">
+								<Link href="/sign-up" className="underline underline-offset-4">
 									Sign up
-								</a>
+								</Link>
 							</div>
 						</div>
 					</form>
@@ -124,8 +125,8 @@ export function LoginForm({
 			</Card>
 			<div className="text-muted-foreground *:[a]:hover:text-primary text-center text-xs text-balance *:[a]:underline *:[a]:underline-offset-4">
 				By clicking continue, you agree to our{" "}
-				<a href="/terms-of-service">Terms of Service</a> and{" "}
-				<a href="/privacy-policy">Privacy Policy</a>.
+				<Link href="/terms-of-service">Terms of Service</Link> and{" "}
+				<Link href="/privacy-policy">Privacy Policy</Link>.
 			</div>
 		</div>
 	);

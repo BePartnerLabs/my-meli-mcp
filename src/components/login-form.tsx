@@ -39,6 +39,9 @@ export function LoginForm({
 								<Label htmlFor={emailOrUsernameId}>Email or Username</Label>
 								<Input
 									id={emailOrUsernameId}
+									defaultValue={state?.rawData?.emailOrUsername || ""}
+									name="emailOrUsername"
+									disabled={isPending}
 									type="text"
 									placeholder="m@example.com or username"
 									required
@@ -54,7 +57,12 @@ export function LoginForm({
 										Forgot your password?
 									</a>
 								</div>
-								<Input id={passwordId} type="password" required />
+								<Input 
+								id={passwordId} 
+								type="password"
+								name="password"
+								defaultValue={state?.rawData?.password || ""}
+								required />
 							</div>
 							<Button type="submit" className="w-full" disabled={isPending}>
 								Login

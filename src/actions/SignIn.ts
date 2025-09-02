@@ -44,7 +44,7 @@ export async function signIn(
 		}
 		const AuthRepository = getRepo("auth") as AuthRepository;
 		const response = await AuthRepository.signIn(validatedData.data);
-		if(response.error) {
+		if(response?.error) {
 			toast.error(response.error.message || "An unexpected error occurred");
 			throw new TypeError(response.error.message);
 		}

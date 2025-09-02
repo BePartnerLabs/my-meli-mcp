@@ -13,7 +13,12 @@ export const auth = betterAuth({
 	appName: "MyMeliMCP",
 	baseUrl: process.env.BETTER_AUTH_URL!,
 	secret: process.env.BETTER_AUTH_SECRET!,
-	plugins: [username(), nextCookies(), passkey(), genericOAuth({
+	plugins: [username(), nextCookies(), passkey({
+		rpID:'localhost',
+		rpName: 'MyMeliMCP',
+		origin: process.env.BETTER_AUTH_URL!,
+		
+	}), genericOAuth({
 		config:[{
 			providerId:"mercadolibre",
 			clientId:process.env.MERCADO_LIBRE_CLIENT_ID!,

@@ -2,7 +2,7 @@
 import type * as React from "react";
 import { useState } from "react";
 
-import { cn } from "@/lib/utils";
+import { cn } from "@components/lib/utils";
 
 function Input({
 	className,
@@ -37,7 +37,7 @@ function Input({
 						"outline-none focus-visible:ring-ring/50 focus-visible:ring-[3px]",
 					)}
 					aria-label={visible ? "Hide password" : "Show password"}
-					tabIndex={0}
+					tabIndex={-1}
 					disabled={(props as React.ComponentProps<"input">).disabled}
 				>
 					{visible ? (

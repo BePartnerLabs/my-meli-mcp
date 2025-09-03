@@ -1,109 +1,241 @@
-import Image from "next/image";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Card, CardHeader, CardTitle, CardDescription, CardContent  } from "@/components/ui/card";
+import { Code, ArrowRight, Zap, Shield, Database, Globe, LinkIcon } from "lucide-react";
+import Link from "next/link";
 
 export default function Home() {
 	return (
-		<div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-			<main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-				<Image
-					className="dark:invert"
-					src="/next.svg"
-					alt="Next.js logo"
-					width={180}
-					height={38}
-					priority
-				/>
-				<ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-					<li className="mb-2 tracking-[-.01em]">
-						Get started by editing{" "}
-						<code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-							src/app/page.tsx
-						</code>
-						.
-					</li>
-					<li className="tracking-[-.01em]">
-						Save and see your changes instantly.
-					</li>
-				</ol>
+		 <div className="min-h-screen bg-background">
+      {/* Header */}
+      <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+        <div className="container flex h-16 items-center justify-between px-4 md:px-6">
+          <div className="flex items-center space-x-2">
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary">
+              <Code className="h-4 w-4 text-primary-foreground" />
+            </div>
+            <span className="text-xl font-bold">MCP Bridge</span>
+          </div>
 
-				<div className="flex gap-4 items-center flex-col sm:flex-row">
-					<a
-						className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-						href="/login"
-					>
-						Login
-					</a>
-					<a
-						className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-						href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-						target="_blank"
-						rel="noopener noreferrer"
-					>
-						<Image
-							className="dark:invert"
-							src="/vercel.svg"
-							alt="Vercel logomark"
-							width={20}
-							height={20}
-						/>
-						Deploy now
-					</a>
-					<a
-						className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-						href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-						target="_blank"
-						rel="noopener noreferrer"
-					>
-						Read our docs
-					</a>
-				</div>
-			</main>
-			<footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-				<a
-					className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-					href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-					target="_blank"
-					rel="noopener noreferrer"
-				>
-					<Image
-						aria-hidden
-						src="/file.svg"
-						alt="File icon"
-						width={16}
-						height={16}
-					/>
-					Learn
-				</a>
-				<a
-					className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-					href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-					target="_blank"
-					rel="noopener noreferrer"
-				>
-					<Image
-						aria-hidden
-						src="/window.svg"
-						alt="Window icon"
-						width={16}
-						height={16}
-					/>
-					Examples
-				</a>
-				<a
-					className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-					href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-					target="_blank"
-					rel="noopener noreferrer"
-				>
-					<Image
-						aria-hidden
-						src="/globe.svg"
-						alt="Globe icon"
-						width={16}
-						height={16}
-					/>
-					Go to nextjs.org →
-				</a>
-			</footer>
-		</div>
+          <nav className="hidden md:flex items-center space-x-6">
+            <a
+              href="#features"
+              className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
+            >
+              Características
+            </a>
+            <a
+              href="#integration"
+              className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
+            >
+              Integración
+            </a>
+            <a
+              href="#docs"
+              className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
+            >
+              Documentación
+            </a>
+          </nav>
+		<nav className="flex items-center space-x-4">
+          <Button asChild>
+            <Link href="/login">
+				Login
+            	<ArrowRight className="ml-2 h-4 w-4" />
+			</Link>
+          </Button>
+		  <Button variant="secondary" asChild>
+            <Link href="/sign-up">
+				Sign up
+            	<ArrowRight className="ml-2 h-4 w-4" />
+			</Link>
+          </Button>
+		  </nav>	
+        </div>
+      </header>
+
+      {/* Hero Section */}
+      <section className="container px-4 py-16 md:px-6 md:py-24 mx-auto">
+        <div className="mx-auto max-w-4xl text-center">
+          <Badge variant="secondary" className="mb-4">
+            Model Context Protocol
+          </Badge>
+          <h1 className="text-4xl font-bold tracking-tight text-balance md:text-6xl lg:text-7xl">
+            Conecta con <span className="text-primary">MercadoLibre</span> de forma inteligente
+          </h1>
+          <p className="mx-auto mt-6 max-w-2xl text-lg text-muted-foreground text-pretty">
+            Nuestra aplicación MCP actúa como un puente inteligente entre tu sistema y la API de MercadoLibre,
+            proporcionando conectividad seamless y capacidades avanzadas de integración.
+          </p>
+          <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:justify-center">
+            <Button size="lg" className="bg-primary hover:bg-primary/90">
+              Explorar API
+              <ArrowRight className="ml-2 h-4 w-4" />
+            </Button>
+            <Button size="lg" variant="outline">
+              Ver Documentación
+            </Button>
+          </div>
+        </div>
+      </section>
+
+      {/* Features Section */}
+      <section id="features" className="container px-4 py-16 md:px-6">
+        <div className="mx-auto max-w-6xl">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl font-bold tracking-tight md:text-4xl">Capacidades del MCP</h2>
+            <p className="mt-4 text-lg text-muted-foreground">
+              Funcionalidades diseñadas para maximizar tu integración con MercadoLibre
+            </p>
+          </div>
+
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            <Card className="border-border hover:shadow-lg transition-shadow">
+              <CardHeader>
+                <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-primary/10">
+                  <Zap className="h-6 w-6 text-primary" />
+                </div>
+                <CardTitle>Conexión Rápida</CardTitle>
+                <CardDescription>
+                  Establece conexiones instantáneas con la API de MercadoLibre usando protocolos optimizados
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                <Button variant="ghost" size="sm" className="text-primary hover:text-primary/80">
+                  Más información
+                  <ArrowRight className="ml-2 h-3 w-3" />
+                </Button>
+              </CardContent>
+            </Card>
+
+            <Card className="border-border hover:shadow-lg transition-shadow">
+              <CardHeader>
+                <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-primary/10">
+                  <Shield className="h-6 w-6 text-primary" />
+                </div>
+                <CardTitle>Seguridad Avanzada</CardTitle>
+                <CardDescription>
+                  Autenticación OAuth 2.0 y encriptación end-to-end para proteger tus datos y transacciones
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                <Button variant="ghost" size="sm" className="text-primary hover:text-primary/80">
+                  Ver seguridad
+                  <ArrowRight className="ml-2 h-3 w-3" />
+                </Button>
+              </CardContent>
+            </Card>
+
+            <Card className="border-border hover:shadow-lg transition-shadow">
+              <CardHeader>
+                <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-primary/10">
+                  <Database className="h-6 w-6 text-primary" />
+                </div>
+                <CardTitle>Gestión de Datos</CardTitle>
+                <CardDescription>
+                  Sincronización automática de productos, órdenes y métricas con tu sistema local
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                <Button variant="ghost" size="sm" className="text-primary hover:text-primary/80">
+                  Explorar datos
+                  <ArrowRight className="ml-2 h-3 w-3" />
+                </Button>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+      </section>
+
+      {/* Integration Flow Section */}
+      <section id="integration" className="bg-muted/50 py-16">
+        <div className="container px-4 md:px-6">
+          <div className="mx-auto max-w-6xl">
+            <div className="text-center mb-12">
+              <h2 className="text-3xl font-bold tracking-tight md:text-4xl">Flujo de Integración</h2>
+              <p className="mt-4 text-lg text-muted-foreground">
+                Cómo MCP Bridge conecta tu aplicación con MercadoLibre
+              </p>
+            </div>
+
+            <div className="grid gap-8 md:grid-cols-3">
+              <div className="text-center">
+                <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-primary">
+                  <Globe className="h-8 w-8 text-primary-foreground" />
+                </div>
+                <h3 className="mt-4 text-xl font-semibold">Tu Aplicación</h3>
+                <p className="mt-2 text-muted-foreground">
+                  Envía solicitudes a través de nuestro MCP usando protocolos estándar
+                </p>
+              </div>
+
+              <div className="text-center">
+                <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-secondary">
+                  <LinkIcon className="h-8 w-8 text-secondary-foreground" />
+                </div>
+                <h3 className="mt-4 text-xl font-semibold">MCP Bridge</h3>
+                <p className="mt-2 text-muted-foreground">
+                  Procesa, autentica y optimiza las comunicaciones bidireccionales
+                </p>
+              </div>
+
+              <div className="text-center">
+                <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-accent">
+                  <Database className="h-8 w-8 text-accent-foreground" />
+                </div>
+                <h3 className="mt-4 text-xl font-semibold">MercadoLibre API</h3>
+                <p className="mt-2 text-muted-foreground">
+                  Recibe y responde con datos actualizados de productos y transacciones
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* CTA Section */}
+      <section className="container px-4 py-16 md:px-6">
+        <div className="mx-auto max-w-4xl text-center">
+          <h2 className="text-3xl font-bold tracking-tight md:text-4xl">¿Listo para integrar?</h2>
+          <p className="mt-4 text-lg text-muted-foreground">
+            Comienza a usar MCP Bridge hoy y conecta tu aplicación con MercadoLibre en minutos
+          </p>
+          <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:justify-center">
+            <Button size="lg" className="bg-primary hover:bg-primary/90">
+              Comenzar Integración
+              <ArrowRight className="ml-2 h-4 w-4" />
+            </Button>
+            <Button size="lg" variant="outline">
+              Contactar Soporte
+            </Button>
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="border-t bg-muted/50">
+        <div className="container px-4 py-8 md:px-6">
+          <div className="flex flex-col items-center justify-between gap-4 md:flex-row">
+            <div className="flex items-center space-x-2">
+              <div className="flex h-6 w-6 items-center justify-center rounded bg-primary">
+                <Code className="h-3 w-3 text-primary-foreground" />
+              </div>
+              <span className="font-semibold">MCP Bridge</span>
+            </div>
+            <div className="flex gap-6 text-sm text-muted-foreground">
+              <a href="#" className="hover:text-foreground transition-colors">
+                Privacidad
+              </a>
+              <a href="#" className="hover:text-foreground transition-colors">
+                Términos
+              </a>
+              <a href="#" className="hover:text-foreground transition-colors">
+                Contacto
+              </a>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
 	);
 }

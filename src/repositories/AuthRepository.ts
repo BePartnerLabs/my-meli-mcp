@@ -1,6 +1,7 @@
 import { signInFormSchema } from "@/actions/SignIn";
 import { signUpFormSchema } from "@/actions/SignUp";
 import { authClient } from "@clients/auth-client";
+import { Account } from "better-auth";
 import z from "zod";
 const callbackURL="/dashboard"
 type signInParams = z.infer<typeof signInFormSchema>;
@@ -61,5 +62,16 @@ export class AuthRepository {
 	}
 	async getSession() {
 		return await authClient.useSession();
+	}
+	async listLinkedAccounts(){
+		const {data}=await authClient.listAccounts();
+		if(data) {
+			return data;
+		}
+		return null;
+	}
+	async unlinkAccount(providerId:string){
+		console.log({providerId})
+		await authClient.unlinkAccount({providerId})
 	}
 }

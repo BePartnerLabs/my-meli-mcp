@@ -14,6 +14,7 @@ export default async function Page({children}: Readonly<{
   const session = await auth.api.getSession({
     headers: await headers() // you need to pass the headers object.
   })
+  
   if(!session) {
     toast.error('You must be logged in to access the dashboard')
     redirect('/login')

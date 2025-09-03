@@ -5,6 +5,7 @@ import z from "zod";
 
 type signInParams = z.infer<typeof signInFormSchema>;
 export class AuthRepository {
+	
 	async linkPasskey(name:string) {
 		await authClient.passkey.addPasskey({
 			name
@@ -44,6 +45,6 @@ export class AuthRepository {
 		return await authClient.signOut();
 	}
 	async getSession() {
-		return await authClient.getSession();
+		return await authClient.useSession();
 	}
 }

@@ -1,10 +1,9 @@
 'use client'
-import { Globe, Database, Shield, Mail } from "lucide-react";
+import { Globe, Mail } from "lucide-react";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "./ui/card";
 import { Badge } from "./ui/badge";
 import { getRepository } from "@/repositories/Repositories";
 import { useEffect, useState } from "react";
-import { Account } from "better-auth";
 
 const authRepo=getRepository("auth");
 type LinkedAccount = {

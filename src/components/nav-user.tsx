@@ -28,12 +28,11 @@ import {
   SidebarMenuItem,
   useSidebar,
 } from "@components/ui/sidebar"
-import { getRepository } from "@/repositories/Repositories"
 import { useActionState } from "react"
 import { Logout } from "@/actions/Logout"
 import { Button } from "./ui/button"
 import { useRouter } from "next/navigation"
-const authRepo = getRepository("auth");
+
 export function NavUser({
   user,
 }: {

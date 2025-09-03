@@ -151,7 +151,7 @@ const data = {
   ],
 }
 
-export function AppSidebar({ user, ...props }: React.ComponentProps<typeof Sidebar> & { user: User }) {
+export function AppSidebar({ user, ...props }: React.ComponentProps<typeof Sidebar> & { user: User & {displayUsername?:string|null} }) {
 
   return (
     <Sidebar collapsible="offcanvas" {...props}>

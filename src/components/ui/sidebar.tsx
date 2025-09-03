@@ -139,7 +139,7 @@ function SidebarProvider({
             } as React.CSSProperties
           }
           className={cn(
-            "mymc-:group/sidebar-wrapper mymc-:has-data-[variant=inset]:bg-sidebar mymc-:flex mymc-:min-h-svh mymc-:w-full",
+            "group/sidebar-wrapper has-data-[variant=inset]:bg-sidebar flex min-h-svh w-full",
             className
           )}
           {...props}
@@ -170,7 +170,7 @@ function Sidebar({
       <div
         data-slot="sidebar"
         className={cn(
-          "mymc-:bg-sidebar mymc-:text-sidebar-foreground mymc-:flex mymc-:h-full mymc-:w-(--sidebar-width) mymc-:flex-col",
+          "bg-sidebar text-sidebar-foreground flex h-full w-(--sidebar-width) flex-col",
           className
         )}
         {...props}
@@ -187,7 +187,7 @@ function Sidebar({
           data-sidebar="sidebar"
           data-slot="sidebar"
           data-mobile="true"
-          className="mymc-:bg-sidebar mymc-:text-sidebar-foreground mymc-:w-(--sidebar-width) mymc-:p-0 mymc-:[&>button]:hidden"
+          className="bg-sidebar text-sidebar-foreground w-(--sidebar-width) p-0 [&>button]:hidden"
           style={
             {
               "--sidebar-width": SIDEBAR_WIDTH_MOBILE,
@@ -195,11 +195,11 @@ function Sidebar({
           }
           side={side}
         >
-          <SheetHeader className="mymc-:sr-only">
+          <SheetHeader className="sr-only">
             <SheetTitle>Sidebar</SheetTitle>
             <SheetDescription>Displays the mobile sidebar.</SheetDescription>
           </SheetHeader>
-          <div className="mymc-:flex mymc-:h-full mymc-:w-full mymc-:flex-col">{children}</div>
+          <div className="flex h-full w-full flex-col">{children}</div>
         </SheetContent>
       </Sheet>
     )
@@ -207,7 +207,7 @@ function Sidebar({
 
   return (
     <div
-      className="mymc-:group mymc-:peer mymc-:text-sidebar-foreground mymc-:hidden mymc-:md:block"
+      className="group peer text-sidebar-foreground hidden md:block"
       data-state={state}
       data-collapsible={state === "collapsed" ? collapsible : ""}
       data-variant={variant}
@@ -218,25 +218,25 @@ function Sidebar({
       <div
         data-slot="sidebar-gap"
         className={cn(
-          "mymc-:relative mymc-:w-(--sidebar-width) mymc-:bg-transparent mymc-:transition-[width] mymc-:duration-200 mymc-:ease-linear",
-          "mymc-:group-data-[collapsible=offcanvas]:w-0",
-          "mymc-:group-data-[side=right]:rotate-180",
+          "relative w-(--sidebar-width) bg-transparent transition-[width] duration-200 ease-linear",
+          "group-data-[collapsible=offcanvas]:w-0",
+          "group-data-[side=right]:rotate-180",
           variant === "floating" || variant === "inset"
-            ? "mymc-:group-data-[collapsible=icon]:w-[calc(var(--sidebar-width-icon)+(--spacing(4)))]"
-            : "mymc-:group-data-[collapsible=icon]:w-(--sidebar-width-icon)"
+            ? "group-data-[collapsible=icon]:w-[calc(var(--sidebar-width-icon)+(--spacing(4)))]"
+            : "group-data-[collapsible=icon]:w-(--sidebar-width-icon)"
         )}
       />
       <div
         data-slot="sidebar-container"
         className={cn(
-          "mymc-:fixed mymc-:inset-y-0 mymc-:z-10 mymc-:hidden mymc-:h-svh mymc-:w-(--sidebar-width) mymc-:transition-[left,right,width] mymc-:duration-200 mymc-:ease-linear mymc-:md:flex",
+          "fixed inset-y-0 z-10 hidden h-svh w-(--sidebar-width) transition-[left,right,width] duration-200 ease-linear md:flex",
           side === "left"
-            ? "mymc-:left-0 mymc-:group-data-[collapsible=offcanvas]:left-[calc(var(--sidebar-width)*-1)]"
-            : "mymc-:right-0 mymc-:group-data-[collapsible=offcanvas]:right-[calc(var(--sidebar-width)*-1)]",
+            ? "left-0 group-data-[collapsible=offcanvas]:left-[calc(var(--sidebar-width)*-1)]"
+            : "right-0 group-data-[collapsible=offcanvas]:right-[calc(var(--sidebar-width)*-1)]",
           // Adjust the padding for floating and inset variants.
           variant === "floating" || variant === "inset"
-            ? "mymc-:p-2 mymc-:group-data-[collapsible=icon]:w-[calc(var(--sidebar-width-icon)+(--spacing(4))+2px)]"
-            : "mymc-:group-data-[collapsible=icon]:w-(--sidebar-width-icon) mymc-:group-data-[side=left]:border-r mymc-:group-data-[side=right]:border-l",
+            ? "p-2 group-data-[collapsible=icon]:w-[calc(var(--sidebar-width-icon)+(--spacing(4))+2px)]"
+            : "group-data-[collapsible=icon]:w-(--sidebar-width-icon) group-data-[side=left]:border-r group-data-[side=right]:border-l",
           className
         )}
         {...props}
@@ -244,7 +244,7 @@ function Sidebar({
         <div
           data-sidebar="sidebar"
           data-slot="sidebar-inner"
-          className="mymc-:bg-sidebar mymc-:group-data-[variant=floating]:border-sidebar-border mymc-:flex mymc-:h-full mymc-:w-full mymc-:flex-col mymc-:group-data-[variant=floating]:rounded-lg mymc-:group-data-[variant=floating]:border mymc-:group-data-[variant=floating]:shadow-sm"
+          className="bg-sidebar group-data-[variant=floating]:border-sidebar-border flex h-full w-full flex-col group-data-[variant=floating]:rounded-lg group-data-[variant=floating]:border group-data-[variant=floating]:shadow-sm"
         >
           {children}
         </div>
@@ -266,7 +266,7 @@ function SidebarTrigger({
       data-slot="sidebar-trigger"
       variant="ghost"
       size="icon"
-      className={cn("mymc-:size-7", className)}
+      className={cn("size-7", className)}
       onClick={(event) => {
         onClick?.(event)
         toggleSidebar()
@@ -274,7 +274,7 @@ function SidebarTrigger({
       {...props}
     >
       <PanelLeftIcon />
-      <span className="mymc-:sr-only">Toggle Sidebar</span>
+      <span className="sr-only">Toggle Sidebar</span>
     </Button>
   )
 }
@@ -291,12 +291,12 @@ function SidebarRail({ className, ...props }: React.ComponentProps<"button">) {
       onClick={toggleSidebar}
       title="Toggle Sidebar"
       className={cn(
-        "mymc-:hover:after:bg-sidebar-border mymc-:absolute mymc-:inset-y-0 mymc-:z-20 mymc-:hidden mymc-:w-4 mymc-:-translate-x-1/2 mymc-:transition-all mymc-:ease-linear mymc-:group-data-[side=left]:-right-4 mymc-:group-data-[side=right]:left-0 mymc-:after:absolute mymc-:after:inset-y-0 mymc-:after:left-1/2 mymc-:after:w-[2px] mymc-:sm:flex",
-        "mymc-:in-data-[side=left]:cursor-w-resize mymc-:in-data-[side=right]:cursor-e-resize",
-        "mymc-:[[data-side=left][data-state=collapsed]_&]:cursor-e-resize mymc-:[[data-side=right][data-state=collapsed]_&]:cursor-w-resize",
-        "mymc-:hover:group-data-[collapsible=offcanvas]:bg-sidebar mymc-:group-data-[collapsible=offcanvas]:translate-x-0 mymc-:group-data-[collapsible=offcanvas]:after:left-full",
-        "mymc-:[[data-side=left][data-collapsible=offcanvas]_&]:-right-2",
-        "mymc-:[[data-side=right][data-collapsible=offcanvas]_&]:-left-2",
+        "hover:after:bg-sidebar-border absolute inset-y-0 z-20 hidden w-4 -translate-x-1/2 transition-all ease-linear group-data-[side=left]:-right-4 group-data-[side=right]:left-0 after:absolute after:inset-y-0 after:left-1/2 after:w-[2px] sm:flex",
+        "in-data-[side=left]:cursor-w-resize in-data-[side=right]:cursor-e-resize",
+        "[[data-side=left][data-state=collapsed]_&]:cursor-e-resize [[data-side=right][data-state=collapsed]_&]:cursor-w-resize",
+        "hover:group-data-[collapsible=offcanvas]:bg-sidebar group-data-[collapsible=offcanvas]:translate-x-0 group-data-[collapsible=offcanvas]:after:left-full",
+        "[[data-side=left][data-collapsible=offcanvas]_&]:-right-2",
+        "[[data-side=right][data-collapsible=offcanvas]_&]:-left-2",
         className
       )}
       {...props}
@@ -309,8 +309,8 @@ function SidebarInset({ className, ...props }: React.ComponentProps<"main">) {
     <main
       data-slot="sidebar-inset"
       className={cn(
-        "mymc-:bg-background mymc-:relative mymc-:flex mymc-:w-full mymc-:flex-1 mymc-:flex-col",
-        "mymc-:md:peer-data-[variant=inset]:m-2 mymc-:md:peer-data-[variant=inset]:ml-0 mymc-:md:peer-data-[variant=inset]:rounded-xl mymc-:md:peer-data-[variant=inset]:shadow-sm mymc-:md:peer-data-[variant=inset]:peer-data-[state=collapsed]:ml-2",
+        "bg-background relative flex w-full flex-1 flex-col",
+        "md:peer-data-[variant=inset]:m-2 md:peer-data-[variant=inset]:ml-0 md:peer-data-[variant=inset]:rounded-xl md:peer-data-[variant=inset]:shadow-sm md:peer-data-[variant=inset]:peer-data-[state=collapsed]:ml-2",
         className
       )}
       {...props}
@@ -326,7 +326,7 @@ function SidebarInput({
     <Input
       data-slot="sidebar-input"
       data-sidebar="input"
-      className={cn("mymc-:bg-background mymc-:h-8 mymc-:w-full mymc-:shadow-none", className)}
+      className={cn("bg-background h-8 w-full shadow-none", className)}
       {...props}
     />
   )
@@ -337,7 +337,7 @@ function SidebarHeader({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="sidebar-header"
       data-sidebar="header"
-      className={cn("mymc-:flex mymc-:flex-col mymc-:gap-2 mymc-:p-2", className)}
+      className={cn("flex flex-col gap-2 p-2", className)}
       {...props}
     />
   )
@@ -348,7 +348,7 @@ function SidebarFooter({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="sidebar-footer"
       data-sidebar="footer"
-      className={cn("mymc-:flex mymc-:flex-col mymc-:gap-2 mymc-:p-2", className)}
+      className={cn("flex flex-col gap-2 p-2", className)}
       {...props}
     />
   )
@@ -362,7 +362,7 @@ function SidebarSeparator({
     <Separator
       data-slot="sidebar-separator"
       data-sidebar="separator"
-      className={cn("mymc-:bg-sidebar-border mymc-:mx-2 mymc-:w-auto", className)}
+      className={cn("bg-sidebar-border mx-2 w-auto", className)}
       {...props}
     />
   )
@@ -374,7 +374,7 @@ function SidebarContent({ className, ...props }: React.ComponentProps<"div">) {
       data-slot="sidebar-content"
       data-sidebar="content"
       className={cn(
-        "mymc-:flex mymc-:min-h-0 mymc-:flex-1 mymc-:flex-col mymc-:gap-2 mymc-:overflow-auto mymc-:group-data-[collapsible=icon]:overflow-hidden",
+        "flex min-h-0 flex-1 flex-col gap-2 overflow-auto group-data-[collapsible=icon]:overflow-hidden",
         className
       )}
       {...props}
@@ -387,7 +387,7 @@ function SidebarGroup({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="sidebar-group"
       data-sidebar="group"
-      className={cn("mymc-:relative mymc-:flex mymc-:w-full mymc-:min-w-0 mymc-:flex-col mymc-:p-2", className)}
+      className={cn("relative flex w-full min-w-0 flex-col p-2", className)}
       {...props}
     />
   )
@@ -405,8 +405,8 @@ function SidebarGroupLabel({
       data-slot="sidebar-group-label"
       data-sidebar="group-label"
       className={cn(
-        "mymc-:text-sidebar-foreground/70 mymc-:ring-sidebar-ring mymc-:flex mymc-:h-8 mymc-:shrink-0 mymc-:items-center mymc-:rounded-md mymc-:px-2 mymc-:text-xs mymc-:font-medium mymc-:outline-hidden mymc-:transition-[margin,opacity] mymc-:duration-200 mymc-:ease-linear mymc-:focus-visible:ring-2 mymc-:[&>svg]:size-4 mymc-:[&>svg]:shrink-0",
-        "mymc-:group-data-[collapsible=icon]:-mt-8 mymc-:group-data-[collapsible=icon]:opacity-0",
+        "text-sidebar-foreground/70 ring-sidebar-ring flex h-8 shrink-0 items-center rounded-md px-2 text-xs font-medium outline-hidden transition-[margin,opacity] duration-200 ease-linear focus-visible:ring-2 [&>svg]:size-4 [&>svg]:shrink-0",
+        "group-data-[collapsible=icon]:-mt-8 group-data-[collapsible=icon]:opacity-0",
         className
       )}
       {...props}
@@ -426,10 +426,10 @@ function SidebarGroupAction({
       data-slot="sidebar-group-action"
       data-sidebar="group-action"
       className={cn(
-        "mymc-:text-sidebar-foreground mymc-:ring-sidebar-ring mymc-:hover:bg-sidebar-accent mymc-:hover:text-sidebar-accent-foreground mymc-:absolute mymc-:top-3.5 mymc-:right-3 mymc-:flex mymc-:aspect-square mymc-:w-5 mymc-:items-center mymc-:justify-center mymc-:rounded-md mymc-:p-0 mymc-:outline-hidden mymc-:transition-transform mymc-:focus-visible:ring-2 mymc-:[&>svg]:size-4 mymc-:[&>svg]:shrink-0",
+        "text-sidebar-foreground ring-sidebar-ring hover:bg-sidebar-accent hover:text-sidebar-accent-foreground absolute top-3.5 right-3 flex aspect-square w-5 items-center justify-center rounded-md p-0 outline-hidden transition-transform focus-visible:ring-2 [&>svg]:size-4 [&>svg]:shrink-0",
         // Increases the hit area of the button on mobile.
-        "mymc-:after:absolute mymc-:after:-inset-2 mymc-:md:after:hidden",
-        "mymc-:group-data-[collapsible=icon]:hidden",
+        "after:absolute after:-inset-2 md:after:hidden",
+        "group-data-[collapsible=icon]:hidden",
         className
       )}
       {...props}
@@ -445,7 +445,7 @@ function SidebarGroupContent({
     <div
       data-slot="sidebar-group-content"
       data-sidebar="group-content"
-      className={cn("mymc-:w-full mymc-:text-sm", className)}
+      className={cn("w-full text-sm", className)}
       {...props}
     />
   )
@@ -456,7 +456,7 @@ function SidebarMenu({ className, ...props }: React.ComponentProps<"ul">) {
     <ul
       data-slot="sidebar-menu"
       data-sidebar="menu"
-      className={cn("mymc-:flex mymc-:w-full mymc-:min-w-0 mymc-:flex-col mymc-:gap-1", className)}
+      className={cn("flex w-full min-w-0 flex-col gap-1", className)}
       {...props}
     />
   )
@@ -467,25 +467,25 @@ function SidebarMenuItem({ className, ...props }: React.ComponentProps<"li">) {
     <li
       data-slot="sidebar-menu-item"
       data-sidebar="menu-item"
-      className={cn("mymc-:group/menu-item mymc-:relative", className)}
+      className={cn("group/menu-item relative", className)}
       {...props}
     />
   )
 }
 
 const sidebarMenuButtonVariants = cva(
-  "mymc-:peer/menu-button mymc-:flex mymc-:w-full mymc-:items-center mymc-:gap-2 mymc-:overflow-hidden mymc-:rounded-md mymc-:p-2 mymc-:text-left mymc-:text-sm mymc-:outline-hidden mymc-:ring-sidebar-ring mymc-:transition-[width,height,padding] mymc-:hover:bg-sidebar-accent mymc-:hover:text-sidebar-accent-foreground mymc-:focus-visible:ring-2 mymc-:active:bg-sidebar-accent mymc-:active:text-sidebar-accent-foreground mymc-:disabled:pointer-events-none mymc-:disabled:opacity-50 mymc-:group-has-data-[sidebar=menu-action]/menu-item:pr-8 mymc-:aria-disabled:pointer-events-none mymc-:aria-disabled:opacity-50 mymc-:data-[active=true]:bg-sidebar-accent mymc-:data-[active=true]:font-medium mymc-:data-[active=true]:text-sidebar-accent-foreground mymc-:data-[state=open]:hover:bg-sidebar-accent mymc-:data-[state=open]:hover:text-sidebar-accent-foreground mymc-:group-data-[collapsible=icon]:size-8! mymc-:group-data-[collapsible=icon]:p-2! mymc-:[&>span:last-child]:truncate mymc-:[&>svg]:size-4 mymc-:[&>svg]:shrink-0",
+  "peer/menu-button flex w-full items-center gap-2 overflow-hidden rounded-md p-2 text-left text-sm outline-hidden ring-sidebar-ring transition-[width,height,padding] hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 group-has-data-[sidebar=menu-action]/menu-item:pr-8 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:bg-sidebar-accent data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0",
   {
     variants: {
       variant: {
-        default: "mymc-:hover:bg-sidebar-accent mymc-:hover:text-sidebar-accent-foreground",
+        default: "hover:bg-sidebar-accent hover:text-sidebar-accent-foreground",
         outline:
-          "mymc-:bg-background mymc-:shadow-[0_0_0_1px_hsl(var(--sidebar-border))] mymc-:hover:bg-sidebar-accent mymc-:hover:text-sidebar-accent-foreground mymc-:hover:shadow-[0_0_0_1px_hsl(var(--sidebar-accent))]",
+          "bg-background shadow-[0_0_0_1px_hsl(var(--sidebar-border))] hover:bg-sidebar-accent hover:text-sidebar-accent-foreground hover:shadow-[0_0_0_1px_hsl(var(--sidebar-accent))]",
       },
       size: {
-        default: "mymc-:h-8 mymc-:text-sm",
-        sm: "mymc-:h-7 mymc-:text-xs",
-        lg: "mymc-:h-12 mymc-:text-sm mymc-:group-data-[collapsible=icon]:p-0!",
+        default: "h-8 text-sm",
+        sm: "h-7 text-xs",
+        lg: "h-12 text-sm group-data-[collapsible=icon]:p-0!",
       },
     },
     defaultVariants: {
@@ -561,15 +561,15 @@ function SidebarMenuAction({
       data-slot="sidebar-menu-action"
       data-sidebar="menu-action"
       className={cn(
-        "mymc-:text-sidebar-foreground mymc-:ring-sidebar-ring mymc-:hover:bg-sidebar-accent mymc-:hover:text-sidebar-accent-foreground mymc-:peer-hover/menu-button:text-sidebar-accent-foreground mymc-:absolute mymc-:top-1.5 mymc-:right-1 mymc-:flex mymc-:aspect-square mymc-:w-5 mymc-:items-center mymc-:justify-center mymc-:rounded-md mymc-:p-0 mymc-:outline-hidden mymc-:transition-transform mymc-:focus-visible:ring-2 mymc-:[&>svg]:size-4 mymc-:[&>svg]:shrink-0",
+        "text-sidebar-foreground ring-sidebar-ring hover:bg-sidebar-accent hover:text-sidebar-accent-foreground peer-hover/menu-button:text-sidebar-accent-foreground absolute top-1.5 right-1 flex aspect-square w-5 items-center justify-center rounded-md p-0 outline-hidden transition-transform focus-visible:ring-2 [&>svg]:size-4 [&>svg]:shrink-0",
         // Increases the hit area of the button on mobile.
-        "mymc-:after:absolute mymc-:after:-inset-2 mymc-:md:after:hidden",
-        "mymc-:peer-data-[size=sm]/menu-button:top-1",
-        "mymc-:peer-data-[size=default]/menu-button:top-1.5",
-        "mymc-:peer-data-[size=lg]/menu-button:top-2.5",
-        "mymc-:group-data-[collapsible=icon]:hidden",
+        "after:absolute after:-inset-2 md:after:hidden",
+        "peer-data-[size=sm]/menu-button:top-1",
+        "peer-data-[size=default]/menu-button:top-1.5",
+        "peer-data-[size=lg]/menu-button:top-2.5",
+        "group-data-[collapsible=icon]:hidden",
         showOnHover &&
-          "mymc-:peer-data-[active=true]/menu-button:text-sidebar-accent-foreground mymc-:group-focus-within/menu-item:opacity-100 mymc-:group-hover/menu-item:opacity-100 mymc-:data-[state=open]:opacity-100 mymc-:md:opacity-0",
+          "peer-data-[active=true]/menu-button:text-sidebar-accent-foreground group-focus-within/menu-item:opacity-100 group-hover/menu-item:opacity-100 data-[state=open]:opacity-100 md:opacity-0",
         className
       )}
       {...props}
@@ -586,12 +586,12 @@ function SidebarMenuBadge({
       data-slot="sidebar-menu-badge"
       data-sidebar="menu-badge"
       className={cn(
-        "mymc-:text-sidebar-foreground mymc-:pointer-events-none mymc-:absolute mymc-:right-1 mymc-:flex mymc-:h-5 mymc-:min-w-5 mymc-:items-center mymc-:justify-center mymc-:rounded-md mymc-:px-1 mymc-:text-xs mymc-:font-medium mymc-:tabular-nums mymc-:select-none",
-        "mymc-:peer-hover/menu-button:text-sidebar-accent-foreground mymc-:peer-data-[active=true]/menu-button:text-sidebar-accent-foreground",
-        "mymc-:peer-data-[size=sm]/menu-button:top-1",
-        "mymc-:peer-data-[size=default]/menu-button:top-1.5",
-        "mymc-:peer-data-[size=lg]/menu-button:top-2.5",
-        "mymc-:group-data-[collapsible=icon]:hidden",
+        "text-sidebar-foreground pointer-events-none absolute right-1 flex h-5 min-w-5 items-center justify-center rounded-md px-1 text-xs font-medium tabular-nums select-none",
+        "peer-hover/menu-button:text-sidebar-accent-foreground peer-data-[active=true]/menu-button:text-sidebar-accent-foreground",
+        "peer-data-[size=sm]/menu-button:top-1",
+        "peer-data-[size=default]/menu-button:top-1.5",
+        "peer-data-[size=lg]/menu-button:top-2.5",
+        "group-data-[collapsible=icon]:hidden",
         className
       )}
       {...props}
@@ -615,17 +615,17 @@ function SidebarMenuSkeleton({
     <div
       data-slot="sidebar-menu-skeleton"
       data-sidebar="menu-skeleton"
-      className={cn("mymc-:flex mymc-:h-8 mymc-:items-center mymc-:gap-2 mymc-:rounded-md mymc-:px-2", className)}
+      className={cn("flex h-8 items-center gap-2 rounded-md px-2", className)}
       {...props}
     >
       {showIcon && (
         <Skeleton
-          className="mymc-:size-4 mymc-:rounded-md"
+          className="size-4 rounded-md"
           data-sidebar="menu-skeleton-icon"
         />
       )}
       <Skeleton
-        className="mymc-:h-4 mymc-:max-w-(--skeleton-width) mymc-:flex-1"
+        className="h-4 max-w-(--skeleton-width) flex-1"
         data-sidebar="menu-skeleton-text"
         style={
           {
@@ -643,8 +643,8 @@ function SidebarMenuSub({ className, ...props }: React.ComponentProps<"ul">) {
       data-slot="sidebar-menu-sub"
       data-sidebar="menu-sub"
       className={cn(
-        "mymc-:border-sidebar-border mymc-:mx-3.5 mymc-:flex mymc-:min-w-0 mymc-:translate-x-px mymc-:flex-col mymc-:gap-1 mymc-:border-l mymc-:px-2.5 mymc-:py-0.5",
-        "mymc-:group-data-[collapsible=icon]:hidden",
+        "border-sidebar-border mx-3.5 flex min-w-0 translate-x-px flex-col gap-1 border-l px-2.5 py-0.5",
+        "group-data-[collapsible=icon]:hidden",
         className
       )}
       {...props}
@@ -660,7 +660,7 @@ function SidebarMenuSubItem({
     <li
       data-slot="sidebar-menu-sub-item"
       data-sidebar="menu-sub-item"
-      className={cn("mymc-:group/menu-sub-item mymc-:relative", className)}
+      className={cn("group/menu-sub-item relative", className)}
       {...props}
     />
   )
@@ -686,11 +686,11 @@ function SidebarMenuSubButton({
       data-size={size}
       data-active={isActive}
       className={cn(
-        "mymc-:text-sidebar-foreground mymc-:ring-sidebar-ring mymc-:hover:bg-sidebar-accent mymc-:hover:text-sidebar-accent-foreground mymc-:active:bg-sidebar-accent mymc-:active:text-sidebar-accent-foreground mymc-:[&>svg]:text-sidebar-accent-foreground mymc-:flex mymc-:h-7 mymc-:min-w-0 mymc-:-translate-x-px mymc-:items-center mymc-:gap-2 mymc-:overflow-hidden mymc-:rounded-md mymc-:px-2 mymc-:outline-hidden mymc-:focus-visible:ring-2 mymc-:disabled:pointer-events-none mymc-:disabled:opacity-50 mymc-:aria-disabled:pointer-events-none mymc-:aria-disabled:opacity-50 mymc-:[&>span:last-child]:truncate mymc-:[&>svg]:size-4 mymc-:[&>svg]:shrink-0",
-        "mymc-:data-[active=true]:bg-sidebar-accent mymc-:data-[active=true]:text-sidebar-accent-foreground",
-        size === "sm" && "mymc-:text-xs",
-        size === "md" && "mymc-:text-sm",
-        "mymc-:group-data-[collapsible=icon]:hidden",
+        "text-sidebar-foreground ring-sidebar-ring hover:bg-sidebar-accent hover:text-sidebar-accent-foreground active:bg-sidebar-accent active:text-sidebar-accent-foreground [&>svg]:text-sidebar-accent-foreground flex h-7 min-w-0 -translate-x-px items-center gap-2 overflow-hidden rounded-md px-2 outline-hidden focus-visible:ring-2 disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0",
+        "data-[active=true]:bg-sidebar-accent data-[active=true]:text-sidebar-accent-foreground",
+        size === "sm" && "text-xs",
+        size === "md" && "text-sm",
+        "group-data-[collapsible=icon]:hidden",
         className
       )}
       {...props}

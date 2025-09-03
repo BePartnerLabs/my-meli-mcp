@@ -36,7 +36,7 @@ function SheetOverlay({
     <SheetPrimitive.Overlay
       data-slot="sheet-overlay"
       className={cn(
-        "mymc-:data-[state=open]:animate-in mymc-:data-[state=closed]:animate-out mymc-:data-[state=closed]:fade-out-0 mymc-:data-[state=open]:fade-in-0 mymc-:fixed mymc-:inset-0 mymc-:z-50 mymc-:bg-black/50",
+        "data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 fixed inset-0 z-50 bg-black/50",
         className
       )}
       {...props}
@@ -58,23 +58,23 @@ function SheetContent({
       <SheetPrimitive.Content
         data-slot="sheet-content"
         className={cn(
-          "mymc-:bg-background mymc-:data-[state=open]:animate-in mymc-:data-[state=closed]:animate-out mymc-:fixed mymc-:z-50 mymc-:flex mymc-:flex-col mymc-:gap-4 mymc-:shadow-lg mymc-:transition mymc-:ease-in-out mymc-:data-[state=closed]:duration-300 mymc-:data-[state=open]:duration-500",
+          "bg-background data-[state=open]:animate-in data-[state=closed]:animate-out fixed z-50 flex flex-col gap-4 shadow-lg transition ease-in-out data-[state=closed]:duration-300 data-[state=open]:duration-500",
           side === "right" &&
-            "mymc-:data-[state=closed]:slide-out-to-right mymc-:data-[state=open]:slide-in-from-right mymc-:inset-y-0 mymc-:right-0 mymc-:h-full mymc-:w-3/4 mymc-:border-l mymc-:sm:max-w-sm",
+            "data-[state=closed]:slide-out-to-right data-[state=open]:slide-in-from-right inset-y-0 right-0 h-full w-3/4 border-l sm:max-w-sm",
           side === "left" &&
-            "mymc-:data-[state=closed]:slide-out-to-left mymc-:data-[state=open]:slide-in-from-left mymc-:inset-y-0 mymc-:left-0 mymc-:h-full mymc-:w-3/4 mymc-:border-r mymc-:sm:max-w-sm",
+            "data-[state=closed]:slide-out-to-left data-[state=open]:slide-in-from-left inset-y-0 left-0 h-full w-3/4 border-r sm:max-w-sm",
           side === "top" &&
-            "mymc-:data-[state=closed]:slide-out-to-top mymc-:data-[state=open]:slide-in-from-top mymc-:inset-x-0 mymc-:top-0 mymc-:h-auto mymc-:border-b",
+            "data-[state=closed]:slide-out-to-top data-[state=open]:slide-in-from-top inset-x-0 top-0 h-auto border-b",
           side === "bottom" &&
-            "mymc-:data-[state=closed]:slide-out-to-bottom mymc-:data-[state=open]:slide-in-from-bottom mymc-:inset-x-0 mymc-:bottom-0 mymc-:h-auto mymc-:border-t",
+            "data-[state=closed]:slide-out-to-bottom data-[state=open]:slide-in-from-bottom inset-x-0 bottom-0 h-auto border-t",
           className
         )}
         {...props}
       >
         {children}
-        <SheetPrimitive.Close className="mymc-:ring-offset-background mymc-:focus:ring-ring mymc-:data-[state=open]:bg-secondary mymc-:absolute mymc-:top-4 mymc-:right-4 mymc-:rounded-xs mymc-:opacity-70 mymc-:transition-opacity mymc-:hover:opacity-100 mymc-:focus:ring-2 mymc-:focus:ring-offset-2 mymc-:focus:outline-hidden mymc-:disabled:pointer-events-none">
-          <XIcon className="mymc-:size-4" />
-          <span className="mymc-:sr-only">Close</span>
+        <SheetPrimitive.Close className="ring-offset-background focus:ring-ring data-[state=open]:bg-secondary absolute top-4 right-4 rounded-xs opacity-70 transition-opacity hover:opacity-100 focus:ring-2 focus:ring-offset-2 focus:outline-hidden disabled:pointer-events-none">
+          <XIcon className="size-4" />
+          <span className="sr-only">Close</span>
         </SheetPrimitive.Close>
       </SheetPrimitive.Content>
     </SheetPortal>
@@ -85,7 +85,7 @@ function SheetHeader({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="sheet-header"
-      className={cn("mymc-:flex mymc-:flex-col mymc-:gap-1.5 mymc-:p-4", className)}
+      className={cn("flex flex-col gap-1.5 p-4", className)}
       {...props}
     />
   )
@@ -95,7 +95,7 @@ function SheetFooter({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="sheet-footer"
-      className={cn("mymc-:mt-auto mymc-:flex mymc-:flex-col mymc-:gap-2 mymc-:p-4", className)}
+      className={cn("mt-auto flex flex-col gap-2 p-4", className)}
       {...props}
     />
   )
@@ -108,7 +108,7 @@ function SheetTitle({
   return (
     <SheetPrimitive.Title
       data-slot="sheet-title"
-      className={cn("mymc-:text-foreground mymc-:font-semibold", className)}
+      className={cn("text-foreground font-semibold", className)}
       {...props}
     />
   )
@@ -121,7 +121,7 @@ function SheetDescription({
   return (
     <SheetPrimitive.Description
       data-slot="sheet-description"
-      className={cn("mymc-:text-muted-foreground mymc-:text-sm", className)}
+      className={cn("text-muted-foreground text-sm", className)}
       {...props}
     />
   )

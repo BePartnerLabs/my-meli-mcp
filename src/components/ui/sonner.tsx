@@ -9,7 +9,7 @@ const Toaster = ({ ...props }: ToasterProps) => {
   return (
     <Sonner
       theme={theme as ToasterProps["theme"]}
-      className="mymc-:toaster mymc-:group"
+      className="toaster group"
       style={
         {
           "--normal-bg": "var(--popover)",

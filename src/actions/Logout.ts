@@ -1,5 +1,4 @@
-import { AuthRepository } from "@/repositories/AuthRepository";
-import getRepo from "@/repositories/Repositories";
+import {getRepository} from "@/repositories/Repositories";
 import { toast } from "sonner";
 
 
@@ -11,7 +10,7 @@ export interface ActionResponse {
 export async function Logout(): Promise<ActionResponse> {
 	try {
 		// Validate the form data
-		const AuthRepository = getRepo("auth") as AuthRepository;
+		const AuthRepository = getRepository("auth");
 		await AuthRepository.signOut();
 
 		// Here you would typically save the address to your database

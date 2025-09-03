@@ -1,7 +1,6 @@
 import { z } from "zod";
-import getRepo from "@/repositories/Repositories";
+import {getRepository} from "@/repositories/Repositories";
 import { toast } from "sonner";
-import { AuthRepository } from "@/repositories/AuthRepository";
 
 export const signInFormSchema = z
 	.object({
@@ -42,7 +41,7 @@ export async function signIn(
 				rawData
 			};
 		}
-		const AuthRepository = getRepo("auth") as AuthRepository;
+		const AuthRepository = getRepository("auth");
 		const response = await AuthRepository.signIn(validatedData.data);
 		if(response?.error) {
 			toast.error(response.error.message || "An unexpected error occurred");

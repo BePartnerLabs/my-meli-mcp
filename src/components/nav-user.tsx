@@ -50,7 +50,7 @@ export function NavUser({
   const fbTouse=user.displayUsername??user.name;
   const avatarUrl=user.image??'';
   const fallbackAvatarText=fbTouse.split(' ').map(n=>n[0]).join('').slice(0,2).toUpperCase()
-  const [logoutState,logoutAction,pending]=useActionState(Logout,null)
+  const [logoutState,logoutAction,pendingLogout]=useActionState(Logout,null)
   if(logoutState?.success){
     router.push('/login')
   }
@@ -116,7 +116,7 @@ export function NavUser({
             <DropdownMenuSeparator />
             <form action={logoutAction}>
             <DropdownMenuItem>
-              <Button variant="ghost" type="submit">
+              <Button variant="ghost" type="submit" disabled={pendingLogout} className="w-full justify-start">
                 <IconLogout />
                 Log out
               </Button>

@@ -1,7 +1,6 @@
 import { signInFormSchema } from "@/actions/SignIn";
 import { signUpFormSchema } from "@/actions/SignUp";
 import { authClient } from "@clients/auth-client";
-import { Account } from "better-auth";
 import z from "zod";
 const callbackURL="/dashboard"
 type signInParams = z.infer<typeof signInFormSchema>;

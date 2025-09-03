@@ -80,7 +80,7 @@ export default function Home() {
       </section>
 
       {/* Features Section */}
-      <section id="features" className="container px-4 py-16 md:px-6">
+      <section id="features" className="container px-4 py-16 md:px-6 mx-auto">
         <div className="mx-auto max-w-6xl">
           <div className="text-center mb-12">
             <h2 className="text-3xl font-bold tracking-tight md:text-4xl">Capacidades del MCP</h2>
@@ -148,8 +148,8 @@ export default function Home() {
       </section>
 
       {/* Integration Flow Section */}
-      <section id="integration" className="bg-muted/50 py-16">
-        <div className="container px-4 md:px-6">
+      <section id="integration" className="bg-muted/50 py-16 mx-auto">
+        <div className="container px-4 md:px-6 mx-auto">
           <div className="mx-auto max-w-6xl">
             <div className="text-center mb-12">
               <h2 className="text-3xl font-bold tracking-tight md:text-4xl">Flujo de Integración</h2>
@@ -194,7 +194,7 @@ export default function Home() {
       </section>
 
       {/* CTA Section */}
-      <section className="container px-4 py-16 md:px-6">
+      <section className="container px-4 py-16 md:px-6 mx-auto">
         <div className="mx-auto max-w-4xl text-center">
           <h2 className="text-3xl font-bold tracking-tight md:text-4xl">¿Listo para integrar?</h2>
           <p className="mt-4 text-lg text-muted-foreground">
@@ -214,7 +214,7 @@ export default function Home() {
 
       {/* Footer */}
       <footer className="border-t bg-muted/50">
-        <div className="container px-4 py-8 md:px-6">
+        <div className="container px-4 py-8 md:px-6 mx-auto">
           <div className="flex flex-col items-center justify-between gap-4 md:flex-row">
             <div className="flex items-center space-x-2">
               <div className="flex h-6 w-6 items-center justify-center rounded bg-primary">

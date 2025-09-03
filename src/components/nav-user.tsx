@@ -28,20 +28,33 @@ import {
   SidebarMenuItem,
   useSidebar,
 } from "@components/ui/sidebar"
-
+import { getRepository } from "@/repositories/Repositories"
+import { useActionState } from "react"
+import { Logout } from "@/actions/Logout"
+import { Button } from "./ui/button"
+import { useRouter } from "next/navigation"
+const authRepo = getRepository("auth");
 export function NavUser({
   user,
 }: {
   user: {
+    image?: string|null,
     name: string
     email: string
     displayUsername?: string|null
-    avatar?: string|null
+    avatar?: string
   }
 }) {
   const { isMobile } = useSidebar()
-  const fbTouse=user.displayUsername||user.name;
-  const fallbackAvatarText=user.avatar?'MC':fbTouse.split(' ').map(n=>n[0]).join('').slice(0,2).toUpperCase()
+    const router = useRouter();
+  
+  const fbTouse=user.displayUsername??user.name;
+  const avatarUrl=user.image??'';
+  const fallbackAvatarText=fbTouse.split(' ').map(n=>n[0]).join('').slice(0,2).toUpperCase()
+  const [logoutState,logoutAction,pending]=useActionState(Logout,null)
+  if(logoutState?.success){
+    router.push('/login')
+  }
   return (
     <SidebarMenu>
       <SidebarMenuItem>
@@ -52,8 +65,10 @@ export function NavUser({
               className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground"
             >
               <Avatar className="h-8 w-8 rounded-lg grayscale">
-                {user.avatar && <AvatarImage src={user.avatar} alt={user.name} />}
-                <AvatarFallback className="rounded-lg">{fallbackAvatarText}</AvatarFallback>
+                <AvatarImage src={avatarUrl} alt="avatar" />
+                <AvatarFallback className="rounded-lg">
+                  {fallbackAvatarText}
+                </AvatarFallback>
               </Avatar>
               <div className="grid flex-1 text-left text-sm leading-tight">
                 <span className="truncate font-medium">{user.name}</span>
@@ -100,10 +115,14 @@ export function NavUser({
               </DropdownMenuItem>
             </DropdownMenuGroup>
             <DropdownMenuSeparator />
+            <form action={logoutAction}>
             <DropdownMenuItem>
-              <IconLogout />
-              Log out
+              <Button variant="ghost" type="submit">
+                <IconLogout />
+                Log out
+              </Button>
             </DropdownMenuItem>
+            </form>
           </DropdownMenuContent>
         </DropdownMenu>
       </SidebarMenuItem>

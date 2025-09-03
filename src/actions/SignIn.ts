@@ -108,3 +108,26 @@ export async function signInWithGoogle(
 		};
 	}
 }
+export async function signInWithGithub(
+) {
+	try {
+		const AuthRepository = getRepository("auth");
+		const response = await AuthRepository.signInWithGithub();
+		console.log({response},"signInWithGithub")
+		if(response?.error) {
+			toast.error(response.error.message || "An unexpected error occurred");
+			throw new TypeError(response.error.message);
+		}
+		toast.success("Redirecting to Google Login.");
+		return {
+			success: true,
+			message: "User redirected!",
+		};
+	} catch (error) {
+		console.error(error);
+		return {
+			success: false,
+			message: "An unexpected error occurred",
+		};
+	}
+}

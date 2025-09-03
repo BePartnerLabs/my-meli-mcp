@@ -2,7 +2,7 @@ import { signInFormSchema } from "@/actions/SignIn";
 import { signUpFormSchema } from "@/actions/SignUp";
 import { authClient } from "@clients/auth-client";
 import z from "zod";
-
+const callbackURL="/dashboard"
 type signInParams = z.infer<typeof signInFormSchema>;
 export class AuthRepository {
 	
@@ -25,14 +25,18 @@ export class AuthRepository {
 			name
 		})
 	}
+	
 	async signInWithDiscord(){
-		return authClient.signIn.social({provider:"discord"})
+		return authClient.signIn.social({provider:"discord",callbackURL})
 	}
 	async signInWithGoogle(){
-		return authClient.signIn.social({provider:"google"})
+		return authClient.signIn.social({provider:"google",callbackURL})
+	}
+		async signInWithGithub(){
+		return authClient.signIn.social({provider:"github",callbackURL})
 	}
 	async linkDiscord(){
-		authClient.linkSocial({provider:"discord"})
+		authClient.linkSocial({provider:"discord",callbackURL})
 	}
 	async signUp(params: z.infer<typeof signUpFormSchema>) {
 		return await authClient.signUp.email(params);
@@ -43,11 +47,13 @@ export class AuthRepository {
 			return authClient.signIn.email({
 				...params,
 				email,
+				callbackURL
 			});
 		}
 		return authClient.signIn.username({
 			...params,
 			username: params.emailOrUsername,
+			callbackURL
 		});
 	}
 	async signOut() {

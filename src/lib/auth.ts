@@ -6,7 +6,7 @@ import { passkey } from "better-auth/plugins/passkey";
 import { db } from "@/db/drizzle"; // your drizzle instance
 import * as schema from "@/db/schema"; // your drizzle schema
 import {getRepository} from "@/repositories/Repositories";
-import { genericOAuth } from "better-auth/plugins"
+import { genericOAuth,mcp } from "better-auth/plugins"
 
 export const auth = betterAuth({
 	appName: "MyMeliMCP",
@@ -42,6 +42,9 @@ export const auth = betterAuth({
 			
 			
 		}]
+	}),
+	mcp({
+		loginPage:'/login',
 	})],
 	session: {
         expiresIn: 60 * 60 * 24 * 7, // 7 days

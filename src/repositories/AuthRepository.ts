@@ -25,6 +25,15 @@ export class AuthRepository {
 			name
 		})
 	}
+	async signInWithDiscord(){
+		return authClient.signIn.social({provider:"discord"})
+	}
+	async signInWithGoogle(){
+		return authClient.signIn.social({provider:"google"})
+	}
+	async linkDiscord(){
+		authClient.linkSocial({provider:"discord"})
+	}
 	async signUp(params: z.infer<typeof signUpFormSchema>) {
 		return await authClient.signUp.email(params);
 	}

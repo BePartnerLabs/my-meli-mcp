@@ -12,6 +12,16 @@ export const auth = betterAuth({
 	appName: "MyMeliMCP",
 	baseUrl: process.env.BETTER_AUTH_URL!,
 	secret: process.env.BETTER_AUTH_SECRET!,
+	socialProviders: {
+        discord: { 
+            clientId: process.env.DISCORD_CLIENT_ID as string, 
+            clientSecret: process.env.DISCORD_CLIENT_SECRET as string, 
+        }, 
+		google: { 
+            clientId: process.env.GOOGLE_CLIENT_ID as string, 
+            clientSecret: process.env.GOOGLE_CLIENT_SECRET as string, 
+        },
+    },
 	plugins: [username(), nextCookies(), passkey({
 		rpID:'localhost',
 		rpName: 'MyMeliMCP',

@@ -62,3 +62,49 @@ export async function signIn(
 		};
 	}
 }
+export async function signInWithDiscord(
+) {
+	try {
+		const AuthRepository = getRepository("auth");
+		const response = await AuthRepository.signInWithDiscord();
+		console.log({response},"signInWithDiscord")
+		if(response?.error) {
+			toast.error(response.error.message || "An unexpected error occurred");
+			throw new TypeError(response.error.message);
+		}
+		toast.success("Redirecting to Discord Login.");
+		return {
+			success: true,
+			message: "User redirected!",
+		};
+	} catch (error) {
+		console.error(error);
+		return {
+			success: false,
+			message: "An unexpected error occurred",
+		};
+	}
+}
+export async function signInWithGoogle(
+) {
+	try {
+		const AuthRepository = getRepository("auth");
+		const response = await AuthRepository.signInWithGoogle();
+		console.log({response},"signInWithGoogle")
+		if(response?.error) {
+			toast.error(response.error.message || "An unexpected error occurred");
+			throw new TypeError(response.error.message);
+		}
+		toast.success("Redirecting to Google Login.");
+		return {
+			success: true,
+			message: "User redirected!",
+		};
+	} catch (error) {
+		console.error(error);
+		return {
+			success: false,
+			message: "An unexpected error occurred",
+		};
+	}
+}

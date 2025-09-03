@@ -176,7 +176,7 @@ export function AppSidebar({ user, ...props }: React.ComponentProps<typeof Sideb
         <NavSecondary items={data.navSecondary} className="mt-auto" />
       </SidebarContent>
       <SidebarFooter>
-        <NavUser user={{...user,avatar:user.image}} />
+        <NavUser user={{...user}} />
       </SidebarFooter>
     </Sidebar>
   )

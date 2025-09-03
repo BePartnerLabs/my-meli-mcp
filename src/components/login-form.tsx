@@ -11,9 +11,8 @@ import { cn } from "@components/lib/utils";
 import { useRouter } from "next/navigation";
 import iaImage from "@images/ia.png";
 import Link from "next/link";
-import { getRepository } from "@/repositories/Repositories";
 import { SocialSignIn } from "./social-sign-in";
-const authRepo=getRepository("auth");
+
 export function LoginForm({
 	className,
 	...props

@@ -5,8 +5,7 @@ import { username } from "better-auth/plugins";
 import { passkey } from "better-auth/plugins/passkey";
 import { db } from "@/db/drizzle"; // your drizzle instance
 import * as schema from "@/db/schema"; // your drizzle schema
-import getRepo from "@/repositories/Repositories";
-import { EmailRepository } from "@/repositories/EmailRepository";
+import {getRepository} from "@/repositories/Repositories";
 import { genericOAuth } from "better-auth/plugins"
 
 export const auth = betterAuth({
@@ -39,7 +38,7 @@ export const auth = betterAuth({
 	emailVerification: {
 		sendOnSignUp: true,
         sendVerificationEmail: async ({ user, url, token }, request) => {
-			const repo = getRepo("email") as EmailRepository;
+			const repo = getRepository("email");
 			console.log({request})
             await repo.sendEmail({
                 to: user.email,

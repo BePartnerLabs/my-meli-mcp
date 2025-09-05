@@ -32,8 +32,11 @@ export class AuthRepository {
 	async signInWithGoogle(){
 		return authClient.signIn.social({provider:"google",callbackURL})
 	}
-		async signInWithGithub(){
+	async signInWithGithub(){
 		return authClient.signIn.social({provider:"github",callbackURL})
+	}
+	async signInWithMeli(){
+		return authClient.signIn.oauth2({providerId:"meli",callbackURL})
 	}
 	async linkDiscord(){
 		authClient.linkSocial({provider:"discord",callbackURL})

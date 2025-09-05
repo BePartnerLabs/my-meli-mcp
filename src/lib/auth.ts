@@ -33,14 +33,14 @@ export const auth = betterAuth({
 		
 	}), genericOAuth({
 		config:[{
-			providerId:"mercadolibre",
+			providerId:"meli",
 			clientId:process.env.MERCADO_LIBRE_CLIENT_ID!,
 			clientSecret:process.env.MERCADO_LIBRE_CLIENT_SECRET!,
-			authorizationUrl:'https://auth.mercadolibre.com.ar/authorization',
+			authorizationUrl:'https://auth.mercadolibre.com.cl/authorization',
+			tokenUrl:'https://api.mercadolibre.com/oauth/token',
+			
 			scopes:['read','write','offline_access'],
 			pkce:true,
-			
-			
 		}]
 	}),
 	mcp({

@@ -38,7 +38,6 @@ export const auth = betterAuth({
 			clientSecret:process.env.MERCADO_LIBRE_CLIENT_SECRET!,
 			authorizationUrl:process.env.MERCADO_LIBRE_AUTH_URL!,
 			tokenUrl:process.env.MERCADO_LIBRE_TOKEN_URL!,
-			
 			scopes:['read','write','offline_access'],
 			pkce:true,
 		}]
@@ -85,4 +84,12 @@ export const auth = betterAuth({
 		useSecureCookies: process.env.NODE_ENV === "production",
 		
 	},
+	logger: {
+		disabled: false,
+		level: "info",
+		log: (level, message, ...args) => {
+			// Custom logging implementation
+			console.log(`[${level}] ${message}`, ...args);
+		}
+	}
 });

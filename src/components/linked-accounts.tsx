@@ -10,7 +10,7 @@ import { Button } from "./ui/button";
 const authRepo=getRepository("auth");
 type LinkedAccount = {
     id: string;
-    provider: string;
+    provider?: string;
     providerId?: string;
     createdAt: Date;
     updatedAt: Date;
@@ -88,10 +88,11 @@ export function LinkedAccounts() {
                                     }
                                 </div>
                                 <div>
-                                    <p className="font-medium">{account.provider.charAt(0).toUpperCase() + account.provider.slice(1)}</p>
+                                    {account.provider && <p className="font-medium">{account.provider?.charAt(0).toUpperCase() + account.provider?.slice(1)}</p>}
+                                    {account.providerId && <p className="font-medium">{account.providerId?.charAt(0).toUpperCase() + account.providerId?.slice(1)}</p>}
                                     <p className="text-sm text-muted-foreground">{account.provider}</p>
                                     <div>
-                                        <button onClick={() => unlinkAccount( account.provider)} className="text-sm text-red-600 hover:underline mt-1">
+                                        <button onClick={() => unlinkAccount( account.provider||account.providerId||'')} className="text-sm text-red-600 hover:underline mt-1">
                                             Unlink
                                         </button>
                                     </div>

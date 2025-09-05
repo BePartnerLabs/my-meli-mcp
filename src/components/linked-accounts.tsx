@@ -103,15 +103,12 @@ export function LinkedAccounts() {
                     ))}
                     {!meliProvider && (
                         <form action={signInMeli}>
-
-            <Button type="submit" className="inline-flex items-center px-4 py-2 bg-blue-600 text-white text-sm font-medium rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
-                            <Globe className="h-4 w-4 mr-2" />
-                            Link MercadoLibre Account
-                        </Button>
-            </form>
-                        
+                            <Button disabled={isPendingMeli} type="submit" className="inline-flex items-center px-4 py-2 bg-blue-600 text-white text-sm font-medium rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+                                <Globe className="h-4 w-4 mr-2" />
+                                Link MercadoLibre Account
+                            </Button>
+                        </form>
                     )}    
-                  
                 </CardContent>
             </Card>
         </div>

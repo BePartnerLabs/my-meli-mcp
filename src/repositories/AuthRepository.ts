@@ -38,6 +38,12 @@ export class AuthRepository {
 	async signInWithMeli(){
 		return authClient.signIn.oauth2({providerId:"meli",callbackURL})
 	}
+	async refreshMeliToken(){
+		return authClient.refreshToken({
+			providerId:'meli'
+		})
+	}
+
 	async linkDiscord(){
 		authClient.linkSocial({provider:"discord",callbackURL})
 	}

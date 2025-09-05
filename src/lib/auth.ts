@@ -10,6 +10,7 @@ import { genericOAuth,mcp } from "better-auth/plugins"
 
 export const auth = betterAuth({
 	appName: "MyMeliMCP",
+	
 	baseUrl: process.env.BETTER_AUTH_URL!,
 	secret: process.env.BETTER_AUTH_SECRET!,
 	socialProviders: {
@@ -113,5 +114,8 @@ export const auth = betterAuth({
 				console.log(`[${level}] ${message}`, ...args);
 			}
 		}
+	},
+	account:{
+		updateAccountOnSignIn: true,
 	}
 });

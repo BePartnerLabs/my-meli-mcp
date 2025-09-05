@@ -36,8 +36,8 @@ export const auth = betterAuth({
 			providerId:"meli",
 			clientId:process.env.MERCADO_LIBRE_CLIENT_ID!,
 			clientSecret:process.env.MERCADO_LIBRE_CLIENT_SECRET!,
-			authorizationUrl:'https://auth.mercadolibre.com.cl/authorization',
-			tokenUrl:'https://api.mercadolibre.com/oauth/token',
+			authorizationUrl:process.env.MERCADO_LIBRE_AUTH_URL!,
+			tokenUrl:process.env.MERCADO_LIBRE_TOKEN_URL!,
 			
 			scopes:['read','write','offline_access'],
 			pkce:true,

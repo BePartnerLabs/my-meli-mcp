@@ -89,7 +89,11 @@ export const auth = betterAuth({
 		level: "info",
 		log: (level, message, ...args) => {
 			// Custom logging implementation
-			console.log(`[${level}] ${message}`, ...args);
+			try{
+				console[level](`[${level}] ${message}`, ...args);
+			}catch(e){
+				console.log(`[${level}] ${message}`, ...args);
+			}
 		}
 	}
 });

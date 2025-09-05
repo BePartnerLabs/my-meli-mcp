@@ -34,10 +34,10 @@ export const auth = betterAuth({
 	}), genericOAuth({
 		config:[{
 			providerId:"meli",
-			clientId:process.env.MERCADO_LIBRE_CLIENT_ID!,
-			clientSecret:process.env.MERCADO_LIBRE_CLIENT_SECRET!,
-			authorizationUrl:process.env.MERCADO_LIBRE_AUTH_URL!,
-			tokenUrl:process.env.MERCADO_LIBRE_TOKEN_URL!,
+			clientId: process.env.MERCADO_LIBRE_CLIENT_ID!,
+			clientSecret: process.env.MERCADO_LIBRE_CLIENT_SECRET!,
+			authorizationUrl: process.env.MERCADO_LIBRE_AUTH_URL!,
+			tokenUrl: process.env.MERCADO_LIBRE_TOKEN_URL!,
 			scopes:['read','write','offline_access'],
 			pkce:true,
 			getUserInfo: async ({ accessToken }) => {

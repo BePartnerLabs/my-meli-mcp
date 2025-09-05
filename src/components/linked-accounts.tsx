@@ -11,6 +11,7 @@ const authRepo=getRepository("auth");
 type LinkedAccount = {
     id: string;
     provider: string;
+    providerId?: string;
     createdAt: Date;
     updatedAt: Date;
     accountId: string;

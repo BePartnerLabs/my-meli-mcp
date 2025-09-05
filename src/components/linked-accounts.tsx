@@ -3,8 +3,9 @@ import { Globe, Mail } from "lucide-react";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "./ui/card";
 import { Badge } from "./ui/badge";
 import { getRepository } from "@/repositories/Repositories";
-import { useEffect, useState } from "react";
-import Link from "next/link";
+import { useActionState, useEffect, useState } from "react";
+import { signInWithMeli } from "@/actions/SignIn";
+import { Button } from "./ui/button";
 
 const authRepo=getRepository("auth");
 type LinkedAccount = {
@@ -23,13 +24,14 @@ export function LinkedAccounts() {
             if(la) setLinkedAccounts(la as LinkedAccount[]);
         })();
     },[])
+        const [, signInMeli, isPendingMeli] = useActionState(signInWithMeli, null);
+    
     const unlinkAccount = async ( providerId: string) => {
         const response=await authRepo.unlinkAccount(providerId);
         console.log({response})
         setLinkedAccounts(linkedAccounts.filter(acc => acc.provider !== providerId));
     }
     const meliProvider= linkedAccounts.find(acc => acc.provider === "mercadolibre");
-    console.log({linkedAccounts})
     return (
         <div className="px-4 lg:px-6">
             <Card>
@@ -100,10 +102,14 @@ export function LinkedAccounts() {
                         </div>
                     ))}
                     {!meliProvider && (
-                        <Link href="/api/auth/mercadolibre" className="inline-flex items-center px-4 py-2 bg-blue-600 text-white text-sm font-medium rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+                        <form action={signInMeli}>
+
+            <Button type="submit" className="inline-flex items-center px-4 py-2 bg-blue-600 text-white text-sm font-medium rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
                             <Globe className="h-4 w-4 mr-2" />
                             Link MercadoLibre Account
-                        </Link>
+                        </Button>
+            </form>
+                        
                     )}    
                   
                 </CardContent>

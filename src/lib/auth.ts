@@ -40,6 +40,24 @@ export const auth = betterAuth({
 			tokenUrl:process.env.MERCADO_LIBRE_TOKEN_URL!,
 			scopes:['read','write','offline_access'],
 			pkce:true,
+			getUserInfo: async ({ accessToken }) => {
+				const response = await fetch('https://api.mercadolibre.com/users/me', {
+					headers: {
+						Authorization: `Bearer ${accessToken}`,
+					},
+				});
+				if (!response.ok) {
+					throw new Error('Failed to fetch user info from MercadoLibre');
+				}
+				const data = await response.json();
+				return {
+					id: data.id,
+					emailVerified:false,
+					email: data.email,
+					name: data.nickname,
+					avatar: data.logo,
+				};
+			}
 		}]
 	}),
 	mcp({

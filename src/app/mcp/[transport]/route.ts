@@ -11,7 +11,7 @@ const handler = async (req: Request) => {
         //this is important and you must return 401
         return new Response(null, {
             headers:{
-                "WWW-Authenticate": `Bearer resource_metadata="https://my-meli.giorgiosaud.io/.well-known/oauth-protected-resource"`
+                "WWW-Authenticate": `Bearer resource_metadata="${process.env.BETTER_AUTH_URL}/.well-known/oauth-protected-resource"`
             },
             status: 401
         })

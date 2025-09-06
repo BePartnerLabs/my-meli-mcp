@@ -43,6 +43,11 @@ export class AuthRepository {
 			providerId:'meli'
 		})
 	}
+	async getMeliToken(){
+		return authClient.getAccessToken({
+  			providerId: "meli", // or any other provider id
+		})
+	}
 
 	async linkDiscord(){
 		authClient.linkSocial({provider:"discord",callbackURL})

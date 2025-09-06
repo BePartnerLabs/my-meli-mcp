@@ -34,3 +34,22 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+MELI TEST SELLER:
+{
+    "id": 2669953112,
+    "email": "test_user_1759169112@testuser.com",
+    "nickname": "TESTUSER1759169112",
+    "site_status": "active",
+    "password": "d6waV6zPHr"
+}
+MELI TEST BUYER
+{
+    "id": 2669953114,
+    "email": "test_user_1652189584@testuser.com",
+    "nickname": "TESTUSER1652189584",
+    "site_status": "active",
+    "password": "EaIAypcxyn"
+}
+test cards: https://www.mercadopago.com.ar/developers/en/docs/subscriptions/additional-content/your-integrations/test/cards
+<!-- TODO: CREate users link -->

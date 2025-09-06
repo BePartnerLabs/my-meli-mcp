@@ -40,7 +40,7 @@ const handler = async (req: Request) => {
         },
         {
             redisUrl: process.env.REDIS_URL,
-            basePath: "/api",
+            basePath: "/",
             verboseLogs: true,
             maxDuration: 60,
         },

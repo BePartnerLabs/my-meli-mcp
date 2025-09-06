@@ -1,6 +1,7 @@
 import { auth } from "@/lib/auth";
 import { createMcpHandler } from "@vercel/mcp-adapter";
 import { z } from "zod";
+import { NextResponse } from 'next/server'; // For API routes
 
 const handler = async (req: Request) => {
      // session contains the access token record with scopes and user ID
@@ -9,12 +10,11 @@ const handler = async (req: Request) => {
     })
     if(!session){
         //this is important and you must return 401
-        return new Response(null, {
-            headers:{
-                "WWW-Authenticate": `Bearer resource_metadata="${process.env.BETTER_AUTH_URL}/.well-known/oauth-protected-resource"`
-            },
-            status: 401
-        })
+        const response = NextResponse.json({
+            error: 'Not Authorized'
+        },{status: 401});
+        response.headers.set('WWW-Authenticate', `Bearer resource_metadata="${process.env.BETTER_AUTH_URL}/.well-known/oauth-protected-resource"`);
+        return response;
     }
     return createMcpHandler(
         (server) => {

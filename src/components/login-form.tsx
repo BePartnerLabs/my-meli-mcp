@@ -3,10 +3,10 @@
 import Image from "next/image";
 import {  useActionState, useId } from "react";
 import { signIn } from "@/actions/SignIn";
-import { Button } from "@/components/ui/button";
+// import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
+// import { Input } from "@/components/ui/input";
+// import { Label } from "@/components/ui/label";
 import { cn } from "@components/lib/utils";
 import { useRouter } from "next/navigation";
 import iaImage from "@images/ia.png";
@@ -33,7 +33,7 @@ export function LoginForm({
 				<CardContent className="grid p-0 md:grid-cols-2">
 					<div className="p-6 md:p-8">
 						<div className="flex flex-col gap-6">
-							<form className="flex flex-col gap-6" action={signInAction}>
+							{/* <form className="flex flex-col gap-6" action={signInAction}>
 							<div className="flex flex-col items-center text-center">
 								<h1 className="text-2xl font-bold">Welcome back</h1>
 								<p className="text-muted-foreground text-balance">
@@ -77,14 +77,14 @@ export function LoginForm({
 								<span className="bg-card text-muted-foreground relative z-10 px-2">
 									Or continue with
 								</span>
-							</div>
+							</div> */}
 							<SocialSignIn />
-							<div className="text-center text-sm">
+							{/* <div className="text-center text-sm">
 								Don&apos;t have an account?{" "}
 								<Link href="/sign-up" className="underline underline-offset-4">
 									Sign up
 								</Link>
-							</div>
+							</div> */}
 						</div>
 					</div>
 					<div className="bg-muted relative hidden md:block">

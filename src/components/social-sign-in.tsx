@@ -1,15 +1,19 @@
-import { signInWithDiscord, signInWithGoogle, signInWithGithub, signInWithMeli } from "@/actions/SignIn";
+import { 
+    // signInWithDiscord, 
+    // signInWithGoogle, 
+    // signInWithGithub, 
+    signInWithMeli } from "@/actions/SignIn";
 import { useActionState } from "react";
 import { Button } from "./ui/button";
 
 export function SocialSignIn() {
-        const [, signInDiscordAction, isPendingDiscord] = useActionState(signInWithDiscord, null);
-        const [, signInGoogleAction, isPendingGoogle] = useActionState(signInWithGoogle, null);
-        const [, signInGithubAction, isPendingGithub] = useActionState(signInWithGithub, null);
+        // const [, signInDiscordAction, isPendingDiscord] = useActionState(signInWithDiscord, null);
+        // const [, signInGoogleAction, isPendingGoogle] = useActionState(signInWithGoogle, null);
+        // const [, signInGithubAction, isPendingGithub] = useActionState(signInWithGithub, null);
         const [, signInMeliAction, isPendingMeli] = useActionState(signInWithMeli, null);
     return (
         <div className="grid grid-cols-3 gap-4">
-            <form action={signInDiscordAction}>
+            {/* <form action={signInDiscordAction}>
             <Button type="submit" variant="outline" className="w-full" disabled={isPendingDiscord}>
                 <svg viewBox="0 0 256 199" width="256" height="199" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid">
                     <title>Discord logo</title>
@@ -40,7 +44,7 @@ export function SocialSignIn() {
                 <span className="sr-only">Login with Github</span>
                 
             </Button>
-            </form>
+            </form> */}
              <form action={signInMeliAction}>
 
             <Button variant="outline" type="submit" className="w-full" disabled={isPendingMeli}>

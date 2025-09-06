@@ -52,4 +52,4 @@ MELI TEST BUYER
     "password": "EaIAypcxyn"
 }
 test cards: https://www.mercadopago.com.ar/developers/en/docs/subscriptions/additional-content/your-integrations/test/cards
-<!-- TODO: CREate users link -->
+<!-- TODO: CREate users link in admin -->

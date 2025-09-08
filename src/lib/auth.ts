@@ -7,11 +7,12 @@ import { db } from "@/db/drizzle"; // your drizzle instance
 import * as schema from "@/db/schema"; // your drizzle schema
 import {getRepository} from "@/repositories/Repositories";
 import { genericOAuth,mcp } from "better-auth/plugins"
+import { oidcProvider } from "better-auth/plugins";
 
 export const auth = betterAuth({
 	appName: "MyMeliMCP",
 	
-	baseUrl: process.env.BETTER_AUTH_URL!,
+	baseURL: process.env.BETTER_AUTH_URL!,
 	secret: process.env.BETTER_AUTH_SECRET!,
 	socialProviders: {
         discord: { 
@@ -61,6 +62,10 @@ export const auth = betterAuth({
 			}
 		}]
 	}),
+	oidcProvider({
+        loginPage: "/login", // path to the login page
+        // ...other options
+    }),
 	mcp({
 		loginPage:'/login',
 	})],

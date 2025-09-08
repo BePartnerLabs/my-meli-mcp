@@ -2,25 +2,24 @@
       "version": "0.2.0",
       "configurations": [
         {
-            "name": "Npm run dev",
+            "name": "pnpm run dev",
             "request": "launch",
             "runtimeArgs": [
-                "run",
                 "dev"
             ],
-            "runtimeExecutable": "bun",
+            "runtimeExecutable": "pnpm",
             "skipFiles": [
                 "<node_internals>/**"
             ],
             "type": "node"
         },
-        {
-          "name": "Next.js: Server",
-          "type": "node",
-          "request": "attach",
-          "port": 9229, // Default Node.js inspect port
-          "cwd": "${workspaceFolder}"
-        },
+        // {
+        //   "name": "Next.js: Server",
+        //   "type": "node",
+        //   "request": "attach",
+        //   "port": 9229, // Default Node.js inspect port
+        //   "cwd": "${workspaceFolder}"
+        // },
         {
           "name": "Next.js: Client",
           "type": "chrome",

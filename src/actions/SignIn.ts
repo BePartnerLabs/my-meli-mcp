@@ -18,7 +18,7 @@ export interface ActionResponse {
 }
 
 export async function signIn(
-	prevState: ActionResponse | null,
+	_prevState: ActionResponse | null,
 	formData: FormData,
 ) {
 	const rawData: z.infer<typeof signInFormSchema> = {

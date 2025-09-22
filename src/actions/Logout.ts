@@ -1,6 +1,5 @@
-import {getRepository} from "@/repositories/Repositories";
 import { toast } from "sonner";
-
+import { getRepository } from "@/repositories/Repositories";
 
 export interface ActionResponse {
 	success: boolean;
@@ -15,7 +14,9 @@ export async function Logout(): Promise<ActionResponse> {
 
 		// Here you would typically save the address to your database
 		console.log("User Logged Out");
-		toast.success("User logged out successfully! You will be redirected to the homepage.");
+		toast.success(
+			"User logged out successfully! You will be redirected to the homepage.",
+		);
 		return {
 			success: true,
 			message: "User Logged Out successfully!",

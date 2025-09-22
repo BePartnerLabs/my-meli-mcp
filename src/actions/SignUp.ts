@@ -1,6 +1,6 @@
-import { z } from "zod";
-import {getRepository} from "@/repositories/Repositories";
 import { toast } from "sonner";
+import { z } from "zod";
+import { getRepository } from "@/repositories/Repositories";
 
 export const signUpFormSchema = z
 	.object({
@@ -37,16 +37,15 @@ export async function signUp(
 	prevState: ActionResponse | null,
 	formData: FormData,
 ) {
-		const rawData: z.infer<typeof signUpFormSchema> = {
-			name: formData.get("name") as string,
-			email: formData.get("email") as string,
-			username: formData.get("username") as string,
-			password: formData.get("password") as string,
-			passwordConfirm: formData.get("passwordConfirm") as string,
-			displayUsername: formData.get("displayUsername") as string | undefined,
-		};
+	const rawData: z.infer<typeof signUpFormSchema> = {
+		name: formData.get("name") as string,
+		email: formData.get("email") as string,
+		username: formData.get("username") as string,
+		password: formData.get("password") as string,
+		passwordConfirm: formData.get("passwordConfirm") as string,
+		displayUsername: formData.get("displayUsername") as string | undefined,
+	};
 	try {
-
 		// Validate the form data
 		const validatedData = signUpFormSchema.safeParse(rawData);
 		if (!validatedData.success) {
@@ -55,18 +54,20 @@ export async function signUp(
 				success: false,
 				message: "Please fix the errors in the form",
 				errors: validatedDataErrors.properties,
-				rawData
+				rawData,
 			};
 		}
 		const AuthRepository = getRepository("auth");
 		const response = await AuthRepository.signUp(validatedData.data);
-		if(response?.error) {
+		if (response?.error) {
 			toast.error(response.error.message || "An unexpected error occurred");
 			throw new TypeError(response.error.message);
 		}
 		// Here you would typically save the address to your database
 		console.log("User Created:", validatedData.data);
-		toast.success("User created successfully! You will be redirected to Dashboard.");
+		toast.success(
+			"User created successfully! You will be redirected to Dashboard.",
+		);
 		return {
 			success: true,
 			rawData,

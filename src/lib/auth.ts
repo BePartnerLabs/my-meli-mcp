@@ -2,20 +2,20 @@ import { betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { nextCookies } from "better-auth/next-js";
 import {
+	bearer,
 	genericOAuth,
 	jwt,
 	mcp,
-	oidcProvider,
+	// oidcProvider,
+	oAuthProxy,
 	openAPI,
 	username,
-	bearer
 } from "better-auth/plugins";
 import { passkey } from "better-auth/plugins/passkey";
 
 import { db } from "@/db/drizzle"; // your drizzle instance
 import * as schema from "@/db/schema"; // your drizzle schema
 import { getRepository } from "@/repositories/Repositories";
-
 
 export const auth = betterAuth({
 	appName: "MyMeliMCP",
@@ -37,15 +37,6 @@ export const auth = betterAuth({
 	},
 	plugins: [
 		bearer(),
-		openAPI(),
-		jwt(),
-		username(),
-		nextCookies(),
-		passkey({
-			rpID: "localhost",
-			rpName: "MyMeliMCP",
-			origin: process.env.BETTER_AUTH_URL!,
-		}),
 		genericOAuth({
 			config: [
 				{
@@ -55,6 +46,7 @@ export const auth = betterAuth({
 					authorizationUrl: process.env.MERCADO_LIBRE_AUTH_URL!,
 					tokenUrl: process.env.MERCADO_LIBRE_TOKEN_URL!,
 					scopes: ["read", "write", "offline_access"],
+					redirectURI: "https://my-meli.giorgiosaud.io/api/auth/oauth2/callback/meli",
 					pkce: true,
 					getUserInfo: async ({ accessToken }) => {
 						const response = await fetch(
@@ -80,11 +72,25 @@ export const auth = betterAuth({
 				},
 			],
 		}),
-		oidcProvider({
-			loginPage: "/sign-in", // path to the login page+
-			allowDynamicClientRegistration: true,
-			
+		openAPI(),
+		jwt(),
+		username(),
+		nextCookies(),
+		passkey({
+			rpID: "localhost",
+			rpName: "MyMeliMCP",
+			origin: process.env.BETTER_AUTH_URL!,
 		}),
+		
+		oAuthProxy({
+			productionURL: "https://my-meli.giorgiosaud.io",
+			currentURL: "http://localhost:3000",
+		}),
+		// oidcProvider({
+		// 	loginPage: "/sign-in", // path to the login page+
+		// 	allowDynamicClientRegistration: true,
+
+		// }),
 		mcp({
 			loginPage: "/sign-in",
 		}),
@@ -96,7 +102,6 @@ export const auth = betterAuth({
 	},
 
 	emailVerification: {
-		
 		sendOnSignUp: true,
 		sendVerificationEmail: async ({ user, url, token }, request) => {
 			const repo = getRepository("email");
@@ -140,7 +145,7 @@ export const auth = betterAuth({
 			}
 		},
 	},
-	
+
 	// account: {
 	// 	updateAccountOnSignIn: true,
 	// },

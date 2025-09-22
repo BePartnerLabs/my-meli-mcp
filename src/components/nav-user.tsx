@@ -52,7 +52,7 @@ export function NavUser({
   const fallbackAvatarText=fbTouse.split(' ').map(n=>n[0]).join('').slice(0,2).toUpperCase()
   const [logoutState,logoutAction,pendingLogout]=useActionState(Logout,null)
   if(logoutState?.success){
-    router.push('/login')
+    router.push('/sign-in')
   }
   return (
     <SidebarMenu>

@@ -39,7 +39,7 @@ export default function Home() {
           </nav>
 		<nav className="flex items-center space-x-4">
           <Button asChild>
-            <Link href="/login">
+            <Link href="/sign-in">
 				Login
             	<ArrowRight className="ml-2 h-4 w-4" />
 			</Link>

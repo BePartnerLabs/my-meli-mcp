@@ -1,31 +1,45 @@
-   {
-      "version": "0.2.0",
-      "configurations": [
-        {
-            "name": "pnpm run dev",
-            "request": "launch",
-            "runtimeArgs": [
-                "dev"
-            ],
-            "runtimeExecutable": "pnpm",
-            "skipFiles": [
-                "<node_internals>/**"
-            ],
-            "type": "node"
-        },
-        // {
-        //   "name": "Next.js: Server",
-        //   "type": "node",
-        //   "request": "attach",
-        //   "port": 9229, // Default Node.js inspect port
-        //   "cwd": "${workspaceFolder}"
-        // },
-        {
-          "name": "Next.js: Client",
-          "type": "chrome",
-          "request": "launch",
-          "url": "http://localhost:3000", // Or your app's URL
-          "webRoot": "${workspaceFolder}"
-        }
-      ]
+{
+  "version": "0.2.0",
+  "configurations": [
+
+    {
+      "name": "Next.js: debug server-side",
+      "type": "node-terminal",
+      "request": "launch",
+      "command": "pnpm run dev"
+    },
+       {
+      "name": "MCP: inspector",
+      "type": "node-terminal",
+      "request": "launch",
+      "command": "pnpm run inspect"
+    },
+    {
+      "name": "Next.js: debug client-side",
+      "type": "chrome",
+      "request": "launch",
+      "url": "http://localhost:3000"
+    },
+    {
+      "name": "Next.js: debug client-side (chrome)",
+      "type": "chrome",
+      "request": "launch",
+      "url": "http://localhost:3000",
+    },
+    {
+      "name": "Next.js: debug full stack",
+      "type": "node",
+      "request": "launch",
+      "program": "${workspaceFolder}/node_modules/next/dist/bin/next",
+      "runtimeArgs": ["--inspect"],
+      "skipFiles": ["<node_internals>/**"],
+      "serverReadyAction": {
+        "action": "debugWithEdge",
+        "killOnServerStop": true,
+        "pattern": "- Local:.+(https?://.+)",
+        "uriFormat": "%s",
+        "webRoot": "${workspaceFolder}"
+      }
     }
+  ]
+}

@@ -185,7 +185,7 @@ export function LinkedAccounts() {
 									</div>
 								</div>
 							</div>
-							{account.scopes.length == 0 && (
+							{account.scopes.length === 0 && (
 								<Badge variant="outline">Connected</Badge>
 							)}
 							{account.scopes.length > 0 && (

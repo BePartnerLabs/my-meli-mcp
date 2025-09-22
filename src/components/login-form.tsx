@@ -1,30 +1,34 @@
 "use client";
 
-import Image from "next/image";
-import {  useActionState, useId } from "react";
-import { signIn } from "@/actions/SignIn";
-// import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
 // import { Input } from "@/components/ui/input";
 // import { Label } from "@/components/ui/label";
 import { cn } from "@components/lib/utils";
-import { useRouter } from "next/navigation";
 import iaImage from "@images/ia.png";
+import Image from "next/image";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
+import {
+	type ComponentProps,
+	useActionState,
+	// useId
+} from "react";
+import { signIn } from "@/actions/SignIn";
+// import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
 import { SocialSignIn } from "./social-sign-in";
 
-export function LoginForm({
-	className,
-	...props
-}: React.ComponentProps<"div">) {
-	
+export function LoginForm({ className, ...props }: ComponentProps<"div">) {
 	const router = useRouter();
-	const emailOrUsernameId = useId();
-	const passwordId = useId();
-	const [state, signInAction, isPending] = useActionState(signIn, null);
+	// const emailOrUsernameId = useId();
+	// const passwordId = useId();
+	const [
+		state,
+		// signInAction,
+		// isPending
+	] = useActionState(signIn, null);
 
-	if(state?.success) {
-		router.push("/dashboard")
+	if (state?.success) {
+		router.push("/dashboard");
 	}
 
 	return (

@@ -1,6 +1,6 @@
 import { createMcpHandler } from "@vercel/mcp-adapter";
 import { withMcpAuth } from "better-auth/plugins";
-import { z } from "zod/v3";
+import { z } from "zod";
 import { auth } from "@/lib/auth";
 
 const handler = withMcpAuth(auth, (req, session) => {

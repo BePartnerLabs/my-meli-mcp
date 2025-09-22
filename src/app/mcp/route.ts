@@ -4,6 +4,7 @@ import { z } from "zod/v3";
 import { auth } from "@/lib/auth";
 
 const handler = withMcpAuth(auth, (req, session) => {
+	console.log(session);
 	// session contains the access token record with scopes and user ID
 	return createMcpHandler(
 		(server) => {

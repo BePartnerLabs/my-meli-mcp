@@ -124,7 +124,7 @@ function ChartTooltipContent({
 	labelKey,
 }: Omit<ComponentProps<typeof RechartsPrimitive.Tooltip>, "payload"> &
 	ComponentProps<"div"> & {
-		payload?: any[];
+		payload?: unknown[];
 		hideLabel?: boolean;
 		hideIndicator?: boolean;
 		indicator?: "line" | "dot" | "dashed";
@@ -263,7 +263,7 @@ function ChartLegendContent({
 	verticalAlign = "bottom",
 	nameKey,
 }: ComponentProps<"div"> & {
-	payload?: Array<any>;
+	payload?: Array<unknown>;
 	verticalAlign?: "top" | "bottom" | "middle";
 	hideIcon?: boolean;
 	nameKey?: string;

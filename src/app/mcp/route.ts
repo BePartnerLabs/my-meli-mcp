@@ -17,6 +17,12 @@ const registerTools = (server: McpServer) => {
 		},
 		// @ts-expect-error MCP SDK types are wrong here
 		async (params: z.infer<typeof paramsTypes>) => {
+			const validations = paramsTypes.safeParse(params);
+			if (!validations.success) {
+				return {
+					content: [{ type: "text", text: `Tool error: ${JSON.stringify(validations.error)}` }],
+				};
+			}
 			return {
 				content: [{ type: "text", text: `Tool echo: ${params.message}` }],
 			};

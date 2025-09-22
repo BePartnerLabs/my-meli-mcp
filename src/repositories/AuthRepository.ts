@@ -1,73 +1,78 @@
-import { signInFormSchema } from "@/actions/SignIn";
-import { signUpFormSchema } from "@/actions/SignUp";
 import { authClient } from "@clients/auth-client";
 import z from "zod";
-const callbackURL="/dashboard"
+import type { signInFormSchema } from "@/actions/SignIn";
+import type { signUpFormSchema } from "@/actions/SignUp";
+
+const callbackURL = "/dashboard";
 type signInParams = z.infer<typeof signInFormSchema>;
 export class AuthRepository {
-	
-	async linkPasskey(name:string) {
+	async linkPasskey(name: string) {
 		await authClient.passkey.addPasskey({
-			name
-		})
+			name,
+		});
 	}
-	async unlinkPasskey(id:string) {
+	async unlinkPasskey(id: string) {
 		await authClient.passkey.deletePasskey({
-			id
-		})
+			id,
+		});
 	}
 	async listPasskeys() {
-		return await authClient.passkey.listUserPasskeys()
+		return await authClient.passkey.listUserPasskeys();
 	}
-	async updatePasskey(id:string, name:string) {
+	async updatePasskey(id: string, name: string) {
 		await authClient.passkey.updatePasskey({
 			id,
-			name
-		})
-	}
-	
-	async signInWithDiscord(){
-		return authClient.signIn.social({provider:"discord",callbackURL})
-	}
-	async signInWithGoogle(){
-		return authClient.signIn.social({provider:"google",callbackURL})
-	}
-	async signInWithGithub(){
-		return authClient.signIn.social({provider:"github",callbackURL})
-	}
-	async signInWithMeli(){
-		return authClient.signIn.oauth2({providerId:"meli",callbackURL})
-	}
-	async refreshMeliToken(){
-		return authClient.refreshToken({
-			providerId:'meli'
-		})
-	}
-	async getMeliToken(){
-		return authClient.getAccessToken({
-  			providerId: "meli", // or any other provider id
-		})
+			name,
+		});
 	}
 
-	async linkDiscord(){
-		authClient.linkSocial({provider:"discord",callbackURL})
+	async signInWithDiscord() {
+		return authClient.signIn.social({ provider: "discord", callbackURL });
+	}
+	async signInWithGoogle() {
+		return authClient.signIn.social({ provider: "google", callbackURL });
+	}
+	async signInWithGithub() {
+		return authClient.signIn.social({ provider: "github", callbackURL });
+	}
+	async signInWithMeli() {
+		return authClient.signIn.oauth2({ providerId: "meli", callbackURL });
+	}
+	async linkMeli() {
+		return authClient.oauth2.link({ providerId: "meli", callbackURL });
+	}
+	async refreshMeliToken() {
+		return authClient.refreshToken({
+			providerId: "meli",
+		});
+	}
+	async getMeliToken() {
+		return authClient.getAccessToken({
+			providerId: "meli", // or any other provider id
+		});
+	}
+
+	async linkDiscord() {
+		authClient.linkSocial({ provider: "discord", callbackURL });
 	}
 	async signUp(params: z.infer<typeof signUpFormSchema>) {
 		return await authClient.signUp.email(params);
 	}
 	async signIn(params: signInParams) {
-		const email = z.email().safeParse(params.emailOrUsername).success ? params.emailOrUsername : null;
-		if(email){
+		const email = z.email().safeParse(params.emailOrUsername).success
+			? params.emailOrUsername
+			: null;
+		if (email) {
 			return authClient.signIn.email({
 				...params,
 				email,
-				callbackURL
+				callbackURL,
 			});
 		}
 		return authClient.signIn.username({
 			...params,
 			username: params.emailOrUsername,
-			callbackURL
+			callbackURL,
 		});
 	}
 	async signOut() {
@@ -76,15 +81,15 @@ export class AuthRepository {
 	async getSession() {
 		return await authClient.useSession();
 	}
-	async listLinkedAccounts(){
-		const {data}=await authClient.listAccounts();
-		if(data) {
+	async listLinkedAccounts() {
+		const { data } = await authClient.listAccounts();
+		if (data) {
 			return data;
 		}
 		return null;
 	}
-	async unlinkAccount(providerId:string){
-		console.log({providerId})
-		await authClient.unlinkAccount({providerId})
+	async unlinkAccount(providerId: string) {
+		console.log({ providerId });
+		await authClient.unlinkAccount({ providerId });
 	}
 }

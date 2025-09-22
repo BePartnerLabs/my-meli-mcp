@@ -8,16 +8,18 @@ import {
 	oidcProvider,
 	openAPI,
 	username,
+	bearer
 } from "better-auth/plugins";
 import { passkey } from "better-auth/plugins/passkey";
+
 import { db } from "@/db/drizzle"; // your drizzle instance
 import * as schema from "@/db/schema"; // your drizzle schema
 import { getRepository } from "@/repositories/Repositories";
 
+
 export const auth = betterAuth({
 	appName: "MyMeliMCP",
 	baseURL: process.env.BETTER_AUTH_URL!,
-	mcpBaseURL: 'mcp',
 	secret: process.env.BETTER_AUTH_SECRET!,
 	socialProviders: {
 		discord: {
@@ -34,6 +36,7 @@ export const auth = betterAuth({
 		},
 	},
 	plugins: [
+		bearer(),
 		openAPI(),
 		jwt(),
 		username(),
@@ -78,13 +81,12 @@ export const auth = betterAuth({
 			],
 		}),
 		oidcProvider({
-			loginPage: "/login", // path to the login page+
-			allowDynamicClientRegistration:true,
-			scopes:["openid","profile","email","offline_access"],
-			// ...other options
+			loginPage: "/sign-in", // path to the login page+
+			allowDynamicClientRegistration: true,
+			
 		}),
 		mcp({
-			loginPage: "/login",
+			loginPage: "/sign-in",
 		}),
 	],
 	session: {
@@ -94,6 +96,7 @@ export const auth = betterAuth({
 	},
 
 	emailVerification: {
+		
 		sendOnSignUp: true,
 		sendVerificationEmail: async ({ user, url, token }, request) => {
 			const repo = getRepository("email");
@@ -137,6 +140,7 @@ export const auth = betterAuth({
 			}
 		},
 	},
+	
 	// account: {
 	// 	updateAccountOnSignIn: true,
 	// },

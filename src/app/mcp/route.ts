@@ -1,29 +1,40 @@
 import { createMcpHandler } from "@vercel/mcp-adapter";
 import { withMcpAuth } from "better-auth/plugins";
-import { z } from "zod";
+// Use zod v3 for MCP toolV3 compatibility
+import { z } from "zod/v3";
 import { auth } from "@/lib/auth";
-
+import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+const registerTools = (server: McpServer) => {
+	const rawInputSchema = {
+		message: z.string(),
+	};
+	const paramsTypes = z.object(rawInputSchema);
+	// Register a simple echo tool
+	server.registerTool("echo",
+		{
+			description: "Echo a message",
+			inputSchema: rawInputSchema,
+		},
+		// @ts-expect-error MCP SDK types are wrong here
+		async (params: z.infer<typeof paramsTypes>) => {
+			return {
+				content: [{ type: "text", text: `Tool echo: ${params.message}` }],
+			};
+		},
+	);
+}
 const handler = withMcpAuth(auth, (req, session) => {
 	console.log(session);
 	// session contains the access token record with scopes and user ID
 	return createMcpHandler(
 		(server) => {
-			server.tool(
-				"echo",
-				"Echo a message",
-				{ message: z.string() },
-				async ({ message }) => {
-					return {
-						content: [{ type: "text", text: `Tool echo: ${message}` }],
-					};
-				},
-			);
+			registerTools(server);
 		},
 		{
 			capabilities: {
 				tools: {
 					echo: {
-						description: "Echo a message",
+						description: "My Meli MCP",
 					},
 				},
 			},

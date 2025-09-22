@@ -141,7 +141,7 @@ export const auth = betterAuth({
 			try {
 				console[level](`[${level}] ${message}`, ...args);
 			} catch (e) {
-				console.log(`[${level}] ${message}`, ...args);
+				console.log(`[${level}] ${message}`, ...args,e);
 			}
 		},
 	},

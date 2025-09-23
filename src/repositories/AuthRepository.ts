@@ -42,7 +42,7 @@ export class AuthRepository {
 		return authClient.oauth2.link({ providerId: "meli", callbackURL });
 	}
 	async signInMeli() {
-		return authClient.oauth2.signIn({ providerId: "meli", callbackURL });
+		return authClient.signIn.oauth2({ providerId: "meli", callbackURL });
 	}
 	async refreshMeliToken() {
 		return authClient.refreshToken({

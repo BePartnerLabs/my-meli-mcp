@@ -1,26 +1,39 @@
+import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { createMcpHandler } from "@vercel/mcp-adapter";
+import type { Session } from "better-auth";
 import { withMcpAuth } from "better-auth/plugins";
 // Use zod v3 for MCP toolV3 compatibility
 import { z } from "zod/v3";
 import { auth } from "@/lib/auth";
-import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
-const registerTools = (server: McpServer) => {
+
+const registerTools = (server: McpServer, session: Session) => {
 	const rawInputSchema = {
 		message: z.string(),
 	};
 	const paramsTypes = z.object(rawInputSchema);
 	// Register a simple echo tool
-	server.registerTool("echo",
+	server.registerTool(
+		"echo",
 		{
 			description: "Echo a message",
 			inputSchema: rawInputSchema,
 		},
 		// @ts-expect-error MCP SDK types are wrong here
 		async (params: z.infer<typeof paramsTypes>) => {
+			const token = await auth.api.getAccessToken({
+				body:{
+					providerId:"meli"
+				},
+			});
 			const validations = paramsTypes.safeParse(params);
 			if (!validations.success) {
 				return {
-					content: [{ type: "text", text: `Tool error: ${JSON.stringify(validations.error)}` }],
+					content: [
+						{
+							type: "text",
+							text: `Tool error: ${JSON.stringify(token)} ${JSON.stringify(validations.error)}`,
+						},
+					],
 				};
 			}
 			return {
@@ -28,13 +41,13 @@ const registerTools = (server: McpServer) => {
 			};
 		},
 	);
-}
+};
 const handler = withMcpAuth(auth, (req, session) => {
 	console.log(session);
 	// session contains the access token record with scopes and user ID
 	return createMcpHandler(
 		(server) => {
-			registerTools(server);
+			registerTools(server, session);
 		},
 		{
 			capabilities: {

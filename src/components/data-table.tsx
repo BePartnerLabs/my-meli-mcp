@@ -1,46 +1,6 @@
+/** biome-ignore-all lint/correctness/useUniqueElementIds: <explanation> */
 "use client";
 
-import { Badge } from "@components/ui/badge";
-import { Button } from "@components/ui/button";
-
-import { Checkbox } from "@components/ui/checkbox";
-import {
-	Drawer,
-	DrawerClose,
-	DrawerContent,
-	DrawerDescription,
-	DrawerFooter,
-	DrawerHeader,
-	DrawerTitle,
-	DrawerTrigger,
-} from "@components/ui/drawer";
-import {
-	DropdownMenu,
-	DropdownMenuCheckboxItem,
-	DropdownMenuContent,
-	DropdownMenuItem,
-	DropdownMenuSeparator,
-	DropdownMenuTrigger,
-} from "@components/ui/dropdown-menu";
-import { Input } from "@components/ui/input";
-import { Label } from "@components/ui/label";
-import {
-	Select,
-	SelectContent,
-	SelectItem,
-	SelectTrigger,
-	SelectValue,
-} from "@components/ui/select";
-import { Separator } from "@components/ui/separator";
-import {
-	Table,
-	TableBody,
-	TableCell,
-	TableHead,
-	TableHeader,
-	TableRow,
-} from "@components/ui/table";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@components/ui/tabs";
 import {
 	closestCenter,
 	DndContext,
@@ -60,7 +20,6 @@ import {
 	verticalListSortingStrategy,
 } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
-import { useIsMobile } from "@hooks/use-mobile";
 import {
 	IconChevronDown,
 	IconChevronLeft,
@@ -90,9 +49,57 @@ import {
 	useReactTable,
 	type VisibilityState,
 } from "@tanstack/react-table";
-import { useId, useMemo, useState } from "react";
+import * as React from "react";
+import { Area, AreaChart, CartesianGrid, XAxis } from "recharts";
 import { toast } from "sonner";
 import { z } from "zod";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import {
+	type ChartConfig,
+	ChartContainer,
+	ChartTooltip,
+	ChartTooltipContent,
+} from "@/components/ui/chart";
+import { Checkbox } from "@/components/ui/checkbox";
+import {
+	Drawer,
+	DrawerClose,
+	DrawerContent,
+	DrawerDescription,
+	DrawerFooter,
+	DrawerHeader,
+	DrawerTitle,
+	DrawerTrigger,
+} from "@/components/ui/drawer";
+import {
+	DropdownMenu,
+	DropdownMenuCheckboxItem,
+	DropdownMenuContent,
+	DropdownMenuItem,
+	DropdownMenuSeparator,
+	DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import {
+	Select,
+	SelectContent,
+	SelectItem,
+	SelectTrigger,
+	SelectValue,
+} from "@/components/ui/select";
+import { Separator } from "@/components/ui/separator";
+import {
+	Table,
+	TableBody,
+	TableCell,
+	TableHead,
+	TableHeader,
+	TableRow,
+} from "@/components/ui/table";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { useIsMobile } from "@/hooks/use-mobile";
 
 export const schema = z.object({
 	id: z.number(),
@@ -329,23 +336,26 @@ export function DataTable({
 }: {
 	data: z.infer<typeof schema>[];
 }) {
-	const [data, setData] = useState(() => initialData);
-	const [rowSelection, setRowSelection] = useState({});
-	const [columnVisibility, setColumnVisibility] = useState<VisibilityState>({});
-	const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([]);
-	const [sorting, setSorting] = useState<SortingState>([]);
-	const [pagination, setPagination] = useState({
+	const [data, setData] = React.useState(() => initialData);
+	const [rowSelection, setRowSelection] = React.useState({});
+	const [columnVisibility, setColumnVisibility] =
+		React.useState<VisibilityState>({});
+	const [columnFilters, setColumnFilters] = React.useState<ColumnFiltersState>(
+		[],
+	);
+	const [sorting, setSorting] = React.useState<SortingState>([]);
+	const [pagination, setPagination] = React.useState({
 		pageIndex: 0,
 		pageSize: 10,
 	});
-	const sortableId = useId();
+	const sortableId = React.useId();
 	const sensors = useSensors(
 		useSensor(MouseSensor, {}),
 		useSensor(TouchSensor, {}),
 		useSensor(KeyboardSensor, {}),
 	);
 
-	const dataIds = useMemo<UniqueIdentifier[]>(
+	const dataIds = React.useMemo<UniqueIdentifier[]>(
 		() => data?.map(({ id }) => id) || [],
 		[data],
 	);
@@ -385,8 +395,6 @@ export function DataTable({
 			});
 		}
 	}
-	const ViewSelectorId = useId()
-	const RowsPerPageId = useId()
 
 	return (
 		<Tabs
@@ -394,14 +402,14 @@ export function DataTable({
 			className="w-full flex-col justify-start gap-6"
 		>
 			<div className="flex items-center justify-between px-4 lg:px-6">
-				<Label htmlFor={ViewSelectorId} className="sr-only">
+				<Label htmlFor="view-selector" className="sr-only">
 					View
 				</Label>
 				<Select defaultValue="outline">
 					<SelectTrigger
 						className="flex w-fit @4xl/main:hidden"
 						size="sm"
-						id={ViewSelectorId}
+						id="view-selector"
 					>
 						<SelectValue placeholder="Select a view" />
 					</SelectTrigger>
@@ -484,9 +492,9 @@ export function DataTable({
 													{header.isPlaceholder
 														? null
 														: flexRender(
-															header.column.columnDef.header,
-															header.getContext(),
-														)}
+																header.column.columnDef.header,
+																header.getContext(),
+															)}
 												</TableHead>
 											);
 										})}
@@ -524,7 +532,7 @@ export function DataTable({
 					</div>
 					<div className="flex w-full items-center gap-8 lg:w-fit">
 						<div className="hidden items-center gap-2 lg:flex">
-							<Label htmlFor={RowsPerPageId} className="text-sm font-medium">
+							<Label htmlFor="rows-per-page" className="text-sm font-medium">
 								Rows per page
 							</Label>
 							<Select
@@ -533,7 +541,7 @@ export function DataTable({
 									table.setPageSize(Number(value));
 								}}
 							>
-								<SelectTrigger size="sm" className="w-20" id={RowsPerPageId}>
+								<SelectTrigger size="sm" className="w-20" id="rows-per-page">
 									<SelectValue
 										placeholder={table.getState().pagination.pageSize}
 									/>
@@ -614,14 +622,28 @@ export function DataTable({
 	);
 }
 
+const chartData = [
+	{ month: "January", desktop: 186, mobile: 80 },
+	{ month: "February", desktop: 305, mobile: 200 },
+	{ month: "March", desktop: 237, mobile: 120 },
+	{ month: "April", desktop: 73, mobile: 190 },
+	{ month: "May", desktop: 209, mobile: 130 },
+	{ month: "June", desktop: 214, mobile: 140 },
+];
+
+const chartConfig = {
+	desktop: {
+		label: "Desktop",
+		color: "var(--primary)",
+	},
+	mobile: {
+		label: "Mobile",
+		color: "var(--primary)",
+	},
+} satisfies ChartConfig;
+
 function TableCellViewer({ item }: { item: z.infer<typeof schema> }) {
 	const isMobile = useIsMobile();
-	const headerId = useId();
-	const typeId = useId();
-	const statusId = useId();
-	const targetId = useId();
-	const limitId = useId();
-	const reviewerId = useId();
 
 	return (
 		<Drawer direction={isMobile ? "bottom" : "right"}>
@@ -640,7 +662,46 @@ function TableCellViewer({ item }: { item: z.infer<typeof schema> }) {
 				<div className="flex flex-col gap-4 overflow-y-auto px-4 text-sm">
 					{!isMobile && (
 						<>
-							Chart
+							<ChartContainer config={chartConfig}>
+								<AreaChart
+									accessibilityLayer
+									data={chartData}
+									margin={{
+										left: 0,
+										right: 10,
+									}}
+								>
+									<CartesianGrid vertical={false} />
+									<XAxis
+										dataKey="month"
+										tickLine={false}
+										axisLine={false}
+										tickMargin={8}
+										tickFormatter={(value) => value.slice(0, 3)}
+										hide
+									/>
+									<ChartTooltip
+										cursor={false}
+										content={<ChartTooltipContent indicator="dot" />}
+									/>
+									<Area
+										dataKey="mobile"
+										type="natural"
+										fill="var(--color-mobile)"
+										fillOpacity={0.6}
+										stroke="var(--color-mobile)"
+										stackId="a"
+									/>
+									<Area
+										dataKey="desktop"
+										type="natural"
+										fill="var(--color-desktop)"
+										fillOpacity={0.4}
+										stroke="var(--color-desktop)"
+										stackId="a"
+									/>
+								</AreaChart>
+							</ChartContainer>
 							<Separator />
 							<div className="grid gap-2">
 								<div className="flex gap-2 leading-none font-medium">
@@ -658,14 +719,14 @@ function TableCellViewer({ item }: { item: z.infer<typeof schema> }) {
 					)}
 					<form className="flex flex-col gap-4">
 						<div className="flex flex-col gap-3">
-							<Label htmlFor={headerId}>Header</Label>
-							<Input id={headerId} defaultValue={item.header} />
+							<Label htmlFor="header">Header</Label>
+							<Input id="header" defaultValue={item.header} />
 						</div>
 						<div className="grid grid-cols-2 gap-4">
 							<div className="flex flex-col gap-3">
-								<Label htmlFor={typeId}>Type</Label>
+								<Label htmlFor="type">Type</Label>
 								<Select defaultValue={item.type}>
-									<SelectTrigger id={typeId} className="w-full">
+									<SelectTrigger id="type" className="w-full">
 										<SelectValue placeholder="Select a type" />
 									</SelectTrigger>
 									<SelectContent>
@@ -689,9 +750,9 @@ function TableCellViewer({ item }: { item: z.infer<typeof schema> }) {
 								</Select>
 							</div>
 							<div className="flex flex-col gap-3">
-								<Label htmlFor={statusId}>Status</Label>
+								<Label htmlFor="status">Status</Label>
 								<Select defaultValue={item.status}>
-									<SelectTrigger id={statusId} className="w-full">
+									<SelectTrigger id="status" className="w-full">
 										<SelectValue placeholder="Select a status" />
 									</SelectTrigger>
 									<SelectContent>
@@ -704,18 +765,18 @@ function TableCellViewer({ item }: { item: z.infer<typeof schema> }) {
 						</div>
 						<div className="grid grid-cols-2 gap-4">
 							<div className="flex flex-col gap-3">
-								<Label htmlFor={targetId}>Target</Label>
-								<Input id={targetId} defaultValue={item.target} />
+								<Label htmlFor="target">Target</Label>
+								<Input id="target" defaultValue={item.target} />
 							</div>
 							<div className="flex flex-col gap-3">
-								<Label htmlFor={limitId}>Limit</Label>
-								<Input id={limitId} defaultValue={item.limit} />
+								<Label htmlFor="limit">Limit</Label>
+								<Input id="limit" defaultValue={item.limit} />
 							</div>
 						</div>
 						<div className="flex flex-col gap-3">
-							<Label htmlFor={reviewerId}>Reviewer</Label>
+							<Label htmlFor="reviewer">Reviewer</Label>
 							<Select defaultValue={item.reviewer}>
-								<SelectTrigger id={reviewerId} className="w-full">
+								<SelectTrigger id="reviewer" className="w-full">
 									<SelectValue placeholder="Select a reviewer" />
 								</SelectTrigger>
 								<SelectContent>

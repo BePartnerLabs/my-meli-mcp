@@ -111,7 +111,6 @@ export function SignUpForm({ className, ...props }: ComponentProps<"div">) {
 										disabled={isPending}
 										defaultValue={state?.rawData?.password || ""}
 										name="password"
-										showPasswordToggle={true}
 										id={passwordId}
 										type="password"
 										className={state?.errors?.password ? "border-red-500" : ""}
@@ -130,7 +129,6 @@ export function SignUpForm({ className, ...props }: ComponentProps<"div">) {
 										type="password"
 										name="passwordConfirm"
 										defaultValue={state?.rawData?.passwordConfirm || ""}
-										showPasswordToggle={true}
 										disabled={isPending}
 										className={
 											state?.errors?.passwordConfirm ? "border-red-500" : ""

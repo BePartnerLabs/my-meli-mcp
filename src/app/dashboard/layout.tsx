@@ -1,10 +1,10 @@
 import { AppSidebar } from "@components/app-sidebar";
+import { SiteHeader } from "@components/site-header";
 import { SidebarInset, SidebarProvider } from "@components/ui/sidebar";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { toast } from "sonner";
 import { auth } from "@/lib/auth";
-
 export default async function Page({
 	children,
 }: Readonly<{
@@ -27,8 +27,17 @@ export default async function Page({
 				} as React.CSSProperties
 			}
 		>
-			<AppSidebar variant="inset" user={session.user} />
-			<SidebarInset>{children}</SidebarInset>
+			<AppSidebar variant="inset" />
+			<SidebarInset>
+				<SiteHeader />
+				<div className="flex flex-1 flex-col">
+					<div className="@container/main flex flex-1 flex-col gap-2">
+						<div className="flex flex-col gap-4 py-4 md:gap-6 md:py-6">
+							{children}
+						</div>
+					</div>
+				</div>
+			</SidebarInset>
 		</SidebarProvider>
 	);
 }

@@ -47,7 +47,7 @@ export function LinkedAccounts() {
 		);
 	};
 	const meliProvider = linkedAccounts.find(
-		(acc) => acc.provider === "mercadolibre",
+		(acc) => acc.providerId === "meli",
 	);
 	return (
 		<div className="px-4 lg:px-6">
@@ -171,7 +171,7 @@ export function LinkedAccounts() {
 										{account.provider}
 									</p>
 									<div>
-										<button
+										{/* <button
                                             type="button"
 											onClick={() =>
 												unlinkAccount(
@@ -181,35 +181,33 @@ export function LinkedAccounts() {
 											className="text-sm text-red-600 hover:underline mt-1"
 										>
 											Unlink
-										</button>
+										</button> */}
 									</div>
 								</div>
 							</div>
-							{account.scopes.length === 0 && (
-								<Badge variant="outline">Connected</Badge>
-							)}
 							{account.scopes.length > 0 && (
-								<Badge variant="outline">{account.scopes.join(", ")}</Badge>
+								<>
+									<Badge variant="default">Connected</Badge>
+									<Badge variant="outline">{account.scopes.join(", ")}</Badge>
+								</>
 							)}
 						</div>
 					))}
 					{!meliProvider && (
-						<>
-							<form action={signInMeli}>
-								<Button
-									disabled={isPendingMeli}
-									type="submit"
-									className="inline-flex items-center px-4 py-2 bg-blue-600 text-white text-sm font-medium rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500"
-								>
-									<Globe className="h-4 w-4 mr-2" />
-									Link MercadoLibre Account
-								</Button>
-							</form>
-							<code>
-								<pre>{JSON.stringify(meliToken)}</pre>
-							</code>
-						</>
+						<form action={signInMeli}>
+							<Button
+								disabled={isPendingMeli}
+								type="submit"
+								className="inline-flex items-center px-4 py-2 bg-blue-600 text-white text-sm font-medium rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500"
+							>
+								<Globe className="h-4 w-4 mr-2" />
+								Link MercadoLibre Account
+							</Button>
+						</form>
 					)}
+					{meliProvider && (<code>
+								<pre>{JSON.stringify(meliToken)}</pre>
+							</code>)}
 				</CardContent>
 			</Card>
 		</div>

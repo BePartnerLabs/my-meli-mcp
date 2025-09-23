@@ -32,6 +32,7 @@
 			"@hooks/*": ["./src/hooks/*"],
 			"@assets/*": ["./src/assets/*"],
 			"@images/*": ["./src/assets/images/*"],
+			"@mcp-tools/*": ["./src/mcp/tools/*"],
 		}
 	},
 	"include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts"],

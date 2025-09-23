@@ -81,7 +81,7 @@ export const auth = betterAuth({
 			rpName: "MyMeliMCP",
 			origin: process.env.BETTER_AUTH_URL!,
 		}),
-		
+
 		oAuthProxy({
 			productionURL: "https://my-meli.giorgiosaud.io",
 			currentURL: "http://localhost:3000",
@@ -93,6 +93,7 @@ export const auth = betterAuth({
 		// }),
 		mcp({
 			loginPage: "/sign-in",
+			resource: process.env.BETTER_AUTH_URL + "/mcp"
 		}),
 	],
 	session: {
@@ -141,7 +142,7 @@ export const auth = betterAuth({
 			try {
 				console[level](`[${level}] ${message}`, ...args);
 			} catch (e) {
-				console.log(`[${level}] ${message}`, ...args,e);
+				console.log(`[${level}] ${message}`, ...args, e);
 			}
 		},
 	},

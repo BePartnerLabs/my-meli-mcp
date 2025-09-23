@@ -84,3 +84,26 @@ export async function linkMeli() {
 		};
 	}
 }
+
+export async function signInMeli() {
+	try {
+		const AuthRepository = getRepository("auth");
+		const response = await AuthRepository.signInMeli();
+		console.log({ response }, "linkWithMeli");
+		if (response?.error) {
+			toast.error(response.error.message || "An unexpected error occurred");
+			throw new TypeError(response.error.message);
+		}
+		toast.success("Redirecting to Meli Login.");
+		return {
+			success: true,
+			message: "User redirected!",
+		};
+	} catch (error) {
+		console.error(error);
+		return {
+			success: false,
+			message: "An unexpected error occurred",
+		};
+	}
+}

@@ -130,7 +130,7 @@ export async function signInWithGithub() {
 export async function signInWithMeli() {
 	try {
 		const AuthRepository = getRepository("auth");
-		const response = await AuthRepository.linkMeli();
+		const response = await AuthRepository.signInMeli();
 		console.log({ response }, "signInWithMeli");
 		if (response?.error) {
 			toast.error(response.error.message || "An unexpected error occurred");

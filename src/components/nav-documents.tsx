@@ -1,12 +1,20 @@
 "use client";
 
 import {
+	type Icon,
+	IconDots,
+	IconFolder,
+	IconShare3,
+	IconTrash,
+} from "@tabler/icons-react";
+
+import {
 	DropdownMenu,
 	DropdownMenuContent,
 	DropdownMenuItem,
 	DropdownMenuSeparator,
 	DropdownMenuTrigger,
-} from "@components/ui/dropdown-menu";
+} from "@/components/ui/dropdown-menu";
 import {
 	SidebarGroup,
 	SidebarGroupLabel,
@@ -15,14 +23,7 @@ import {
 	SidebarMenuButton,
 	SidebarMenuItem,
 	useSidebar,
-} from "@components/ui/sidebar";
-import {
-	type Icon,
-	IconDots,
-	IconFolder,
-	IconShare3,
-	IconTrash,
-} from "@tabler/icons-react";
+} from "@/components/ui/sidebar";
 
 export function NavDocuments({
 	items,

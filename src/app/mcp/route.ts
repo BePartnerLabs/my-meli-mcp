@@ -1,12 +1,11 @@
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { createMcpHandler } from "@vercel/mcp-adapter";
-import type { Session } from "better-auth";
 import { withMcpAuth } from "better-auth/plugins";
 // Use zod v3 for MCP toolV3 compatibility
 import { z } from "zod/v3";
 import { auth } from "@/lib/auth";
 
-const registerTools = (server: McpServer, session: Session) => {
+const registerTools = (server: McpServer) => {
 	const rawInputSchema = {
 		message: z.string(),
 	};
@@ -47,7 +46,7 @@ const handler = withMcpAuth(auth, (req, session) => {
 	// session contains the access token record with scopes and user ID
 	return createMcpHandler(
 		(server) => {
-			registerTools(server, session);
+			registerTools(server);
 		},
 		{
 			capabilities: {
